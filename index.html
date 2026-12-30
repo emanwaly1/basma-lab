@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بصمة معمل تحاليل</title>
+<meta name="claude:search" content="موقع معمل تحاليل طبية بالعربي، هادي ونظيف بلون أخضر زيتي غامق ومساحات بيضا واسعة. فيه دليل تحاليل بالأسعار وتعليمات الصيام، وحجز سحب عينة في المعمل أو في البيت بكود حجز، وفتح النتيجة بالكود ورقم الموبايل، ولوحة للمعمل لإدارة الحجوزات والنتايج والأسعار. يشبه مواقع معامل التحاليل والعيادات الحديثة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1413);
+--ink:light-dark(#122321,#e9f1ef);
+--ink2:light-dark(#3f5250,#b5c4c1);
+--mut:light-dark(#5f716e,#93a5a1);
+--line:light-dark(#e4eae8,#223230);
+--soft:light-dark(#f3f7f6,#111d1b);
+--card:light-dark(#ffffff,#13201e);
+--brand:light-dark(#0b5a52,#4cc3b0);
+--brand-ink:light-dark(#ffffff,#06201c);
+--brand-deep:light-dark(#073f3a,#0b2e2a);
+--brand-tint:light-dark(#e6f2ef,#163430);
+--sun:light-dark(#b8591f,#f4a26a);
+--sun-tint:light-dark(#fdf0e4,#33231a);
+--ok:light-dark(#0e7a55,#59d6a5);
+--danger:light-dark(#b42318,#ff8f85);
+--shadow:0 1px 2px rgb(16 36 33/.06),0 8px 24px -8px rgb(16 36 33/.14);
+--shadow-lg:0 2px 4px rgb(16 36 33/.05),0 24px 48px -16px rgb(16 36 33/.22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 "IBM Plex Sans Arabic",Tahoma,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--brand-tint);color:var(--ink)}
+h1,h2,h3{font-family:"Noto Kufi Arabic","IBM Plex Sans Arabic",sans-serif;line-height:1.45;margin:0;text-wrap:balance;letter-spacing:0}
+h1{font-size:clamp(30px,4.2vw,48px);font-weight:800;line-height:1.4}
+h2{font-size:clamp(24px,2.8vw,32px);font-weight:700}
+h3{font-size:19px;font-weight:700}
+p{margin:0}a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:24px}
+@media(max-width:600px){.wrap{padding-inline:18px}}
+.mut{color:var(--mut)}.sm{font-size:14.5px}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.ico{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* controls */
+input,select,textarea{font-size:16px;width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);min-height:50px;transition:border-color .15s,box-shadow .15s;line-height:1.5}
+textarea{min-height:96px;resize:vertical}
+input:hover,select:hover,textarea:hover{border-color:color-mix(in srgb,var(--brand) 35%,var(--line))}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--brand);box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 14%,transparent)}
+::placeholder{color:color-mix(in srgb,var(--mut) 75%,transparent)}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:7px;color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:10px 24px;border-radius:12px;border:1.5px solid transparent;background:var(--brand);color:var(--brand-ink);font-weight:600;font-size:16px;cursor:pointer;text-decoration:none;transition:background .15s,transform .1s,box-shadow .15s;white-space:nowrap;line-height:1.4}
+.btn:hover{background:var(--brand-deep);color:#fff}
+.btn:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--brand) 55%,transparent);outline-offset:2px}
+.btn.ghost{background:var(--card);border-color:var(--line);color:var(--ink)}.btn.ghost:hover{border-color:var(--brand);background:var(--card);color:var(--brand)}
+.btn.soft{background:var(--brand-tint);color:var(--brand)}.btn.soft:hover{background:color-mix(in srgb,var(--brand) 18%,var(--card));color:var(--brand)}
+.btn.s{min-height:42px;padding:6px 16px;font-size:15px;border-radius:10px}
+.btn:disabled{opacity:.6;cursor:wait}
+.err{color:var(--danger);font-weight:500;min-height:1.8em;margin-top:10px;font-size:15px}
+.note{font-size:14px;color:var(--mut);margin-top:10px}
+.demo{background:var(--soft);color:var(--mut);font-size:13px;text-align:center;padding:7px 14px;border-bottom:1px solid var(--line)}
+/* header */
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:20px;min-height:72px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none}
+.logo .mk{width:40px;height:40px;border-radius:12px;background:var(--brand);display:grid;place-items:center;flex:none}
+.logo b{font-family:"Noto Kufi Arabic";font-weight:800;font-size:22px;line-height:1.2;display:block}
+.logo small{display:block;font-size:12px;color:var(--mut);line-height:1.3}
+nav{display:flex;gap:2px;margin-inline-start:auto;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;padding:8px 14px;border-radius:10px;font-weight:500;font-size:15.5px;white-space:nowrap;display:flex;align-items:center;gap:7px;color:var(--ink2)}
+nav a:hover{background:var(--soft);color:var(--ink)}
+nav a[aria-current=page]{color:var(--brand);background:var(--brand-tint);font-weight:600}
+.count{background:var(--brand);color:var(--brand-ink);border-radius:999px;min-width:22px;height:22px;display:inline-grid;place-items:center;font-size:12.5px;padding:0 6px;line-height:1}
+.navcta{margin-inline-start:8px}
+@media(max-width:900px){.navcta{display:none}}
+@media(max-width:820px){.bar{flex-wrap:wrap;padding-block:12px;gap:10px;min-height:0}nav{width:100%;margin:0;padding-bottom:2px}}
+.view{display:none}.view.on{display:block}
+/* hero */
+.hero{padding:56px 0 64px;background:linear-gradient(var(--soft),var(--bg))}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}
+.hero h1 span{color:var(--brand)}
+.hero .lead{font-size:18.5px;color:var(--ink2);margin:18px 0 30px;max-width:30em}
+.search{display:flex;align-items:center;gap:6px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:6px;box-shadow:var(--shadow);max-width:560px;transition:border-color .15s,box-shadow .15s}
+.search:focus-within{border-color:var(--brand);box-shadow:var(--shadow),0 0 0 4px color-mix(in srgb,var(--brand) 12%,transparent)}
+.search .ico{color:var(--mut);margin-inline-start:12px}
+.search input{border:0;box-shadow:none;min-height:50px;padding:8px 4px;background:transparent}
+.search input:focus{box-shadow:none}
+.search .btn{flex:none}
+.pop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:16px;font-size:14.5px;color:var(--mut)}
+.pop button{background:transparent;border:1px solid var(--line);border-radius:999px;padding:5px 13px;min-height:36px;cursor:pointer;font-size:14px;color:var(--ink2)}
+.pop button:hover{border-color:var(--brand);color:var(--brand)}
+.trust{display:flex;gap:28px;flex-wrap:wrap;margin-top:38px;padding-top:26px;border-top:1px solid var(--line)}
+.trust div{display:flex;gap:11px;align-items:center;font-size:15px;color:var(--ink2);line-height:1.5}
+.trust .ico{color:var(--brand);width:22px;height:22px}
+.trust b{display:block;color:var(--ink);font-weight:600}
+@media(max-width:940px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:40px}.hero{padding:36px 0 48px}}
+/* hero visual */
+.stage{position:relative;padding:20px 0 76px;max-width:470px;justify-self:center;width:100%}
+.stage::before{content:"";position:absolute;inset:0 8% 0 0;border-radius:32px;background:var(--brand);opacity:.08}
+.rcard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-lg);padding:22px;margin-inline-start:12%}
+.rcard .top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.rcard .av{width:44px;height:44px;border-radius:12px;background:var(--brand-tint);color:var(--brand);display:grid;place-items:center}
+.rcard .top b{display:block;font-size:16px;line-height:1.4}
+.rcard .top span{font-size:13px;color:var(--mut)}
+.okpill{margin-inline-start:auto;font-size:12.5px;font-weight:600;color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card));padding:4px 10px;border-radius:999px;display:inline-flex;align-items:center;gap:5px}
+.vrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:11px 0;border-top:1px solid var(--line);font-size:14.5px;align-items:center}
+.vrow b{font-weight:600;direction:ltr;font-variant-numeric:tabular-nums}
+.meter{grid-column:1/-1;height:6px;border-radius:6px;background:var(--soft);position:relative;overflow:hidden}
+.meter i{position:absolute;inset-block:0;inset-inline-start:var(--a);width:var(--w);background:color-mix(in srgb,var(--brand) 22%,transparent);border-radius:6px}
+.meter u{position:absolute;top:-2px;bottom:-2px;inset-inline-start:var(--v);width:4px;margin-inline-start:-2px;background:var(--brand);border-radius:4px}
+.bcard{position:absolute;inset-inline-start:0;bottom:0;width:min(250px,62%);background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-lg);padding:16px 18px}
+.bcard .k{font-size:12.5px;color:var(--mut)}
+.bcard .code{font-weight:700;letter-spacing:.06em;direction:ltr;font-size:20px;margin:2px 0 8px;font-family:"IBM Plex Sans Arabic",monospace}
+.bcard .when{display:flex;gap:8px;align-items:center;font-size:13.5px;color:var(--ink2)}
+.bcard .when .ico{width:17px;height:17px;color:var(--sun)}
+.sampleNote{position:absolute;top:-8px;inset-inline-end:0;font-size:12.5px;color:var(--mut);margin:0}
+@media(max-width:520px){.stage{padding-bottom:0}.rcard{margin-inline-start:0;padding:18px}.bcard{position:relative;width:auto;margin:-24px 18px 0 30%}}
+/* sections */
+.band{padding:80px 0}
+.band.soft{background:var(--soft)}
+.shead{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:32px}
+.shead p{color:var(--mut);margin-top:6px;max-width:36em}
+@media(max-width:600px){.band{padding:56px 0}}
+/* popular list */
+.plist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.pitem{display:flex;align-items:center;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.pitem .nm{flex:1}
+.pitem .nm b{display:block;font-weight:600;font-size:17px;line-height:1.5}
+.pitem .nm span{font-size:14px;color:var(--mut)}
+@media(max-width:760px){.plist{grid-template-columns:minmax(0,1fr)}}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.step{display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px 16px;align-items:start}
+.step .ic{width:48px;height:48px;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;grid-row:span 2}
+.step .ic .ico{width:24px;height:24px}
+.step h3{margin-bottom:6px}
+.step p{color:var(--ink2);font-size:16px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr);gap:28px}}
+/* results split */
+.split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);border-radius:24px;overflow:hidden;background:var(--brand-deep);color:#fff}
+.split .side{padding:44px}
+.split .side p{color:#cfe3df;margin-top:12px;max-width:26em}
+.split .side ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
+.split .side li{display:flex;gap:10px;align-items:center;color:#e3efec;font-size:15.5px}
+.split .side li .ico{color:#7fd8c8}
+.split form{padding:44px;background:color-mix(in srgb,#fff 6%,var(--brand-deep))}
+.split label{color:#e3efec}
+.split input{background:#ffffff10;border-color:#ffffff30;color:#fff}
+.split input::placeholder{color:#ffffff70}
+.split input:focus{border-color:#7fd8c8;box-shadow:0 0 0 4px #7fd8c833}
+.split .btn{background:#fff;color:#073f3a}.split .btn:hover{background:#e6f2ef;color:#073f3a}
+.vf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:22px}
+@media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}.split .side,.split form{padding:28px}.vf{grid-template-columns:minmax(0,1fr)}}
+/* home cta */
+.cta{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;align-items:center;padding:32px;border:1px solid var(--line);border-radius:24px;background:var(--sun-tint)}
+.cta .ic{width:60px;height:60px;border-radius:18px;background:var(--card);display:grid;place-items:center;color:var(--sun)}
+.cta .ic .ico{width:28px;height:28px}
+.cta p{color:var(--ink2);margin-top:4px}
+@media(max-width:700px){.cta{grid-template-columns:minmax(0,1fr);padding:24px}}
+.prep{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start}
+.rules{display:grid;gap:0;border-top:1px solid var(--line)}
+.rule{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.rule .ic{width:44px;height:44px;border-radius:12px;background:var(--sun-tint);color:var(--sun);display:grid;place-items:center}
+.rule h3{font-family:"IBM Plex Sans Arabic";font-size:17.5px;font-weight:600;margin-bottom:2px}
+.rule p{color:var(--ink2);font-size:16px}
+@media(max-width:860px){.prep{grid-template-columns:minmax(0,1fr);gap:24px}}
+.faq{max-width:820px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:20px 0;font-weight:600;font-size:17px;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";margin-inline-start:auto;width:10px;height:10px;border-inline-end:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);transition:transform .2s;flex:none}
+.faq details[open] summary::after{transform:rotate(-135deg)}
+.faq details p{color:var(--ink2);padding:0 0 20px;max-width:44em}
+/* footer */
+footer{background:var(--soft);border-top:1px solid var(--line);padding:48px 0 120px;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px}
+footer h4{font-family:"Noto Kufi Arabic";font-size:15px;margin:0 0 8px}
+footer p{color:var(--ink2)}
+footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;font-size:13.5px;color:var(--mut);display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+@media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>div:first-child{grid-column:1/-1}}
+/* page head */
+.phead{padding:44px 0 34px;background:var(--soft);border-bottom:1px solid var(--line)}
+.phead p{color:var(--ink2);margin-top:8px;max-width:40em}
+.phead .search{margin-top:24px}
+/* catalogue */
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:24px 0 6px}
+.chip{display:inline-flex;align-items:center;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:5px 15px;min-height:42px;cursor:pointer;font-size:15px;font-weight:500;color:var(--ink2);transition:border-color .15s,background .15s}
+.chip:hover{border-color:color-mix(in srgb,var(--brand) 40%,var(--line))}
+.chip[aria-pressed=true]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.switch{display:inline-flex;align-items:center;gap:10px;font-weight:500;margin:0;cursor:pointer;min-height:44px;margin-inline-start:auto;font-size:15px;color:var(--ink2)}
+.switch input{appearance:none;-webkit-appearance:none;width:44px;height:26px;min-height:0;padding:0;border-radius:99px;background:var(--line);border:0;position:relative;cursor:pointer;transition:background .2s;flex:none}
+.switch input::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.25);transition:inset-inline-start .2s}
+.switch input:checked{background:var(--brand)}.switch input:checked::after{inset-inline-start:21px}
+.rcount{color:var(--mut);font-size:14px;padding:8px 0 10px}
+.list{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.trow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.5fr) 110px 50px;gap:6px 24px;align-items:center;padding:18px 24px;border-bottom:1px solid var(--line);transition:background .15s}
+.trow:last-child{border-bottom:0}
+.trow:hover{background:color-mix(in srgb,var(--soft) 60%,var(--card))}
+.trow.in{background:var(--brand-tint)}
+.trow h3{font-family:"IBM Plex Sans Arabic";font-size:17.5px;font-weight:600;line-height:1.5}
+.trow .en{direction:ltr;text-align:right;font-size:13.5px;color:var(--mut);line-height:1.4}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;padding:3px 10px;border-radius:8px;background:var(--soft);color:var(--ink2);line-height:1.7}
+.tag .ico{width:15px;height:15px}
+.tag.fast{background:var(--sun-tint);color:var(--sun)}
+.tag.free{background:color-mix(in srgb,var(--ok) 10%,var(--card));color:var(--ok)}
+.price{font-weight:700;font-size:18px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.price small{font-size:13px;font-weight:500;color:var(--mut)}
+.add{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--brand);display:grid;place-items:center;cursor:pointer;transition:border-color .15s,background .15s}
+.add:hover{border-color:var(--brand)}
+.add[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+@media(max-width:860px){.trow{grid-template-columns:minmax(0,1fr) auto;padding:16px 18px}.trow .meta{grid-column:1/-1;grid-row:2}.trow .price{grid-column:1;grid-row:3}.trow .add{grid-column:2;grid-row:1}}
+.empty{padding:36px;border:1.5px dashed var(--line);border-radius:18px;text-align:center;color:var(--mut);background:var(--card)}
+.dock{position:fixed;bottom:18px;inset-inline:18px;z-index:25;max-width:620px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px;padding-inline-start:20px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow-lg);transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .2s}
+.dock[hidden]{display:flex;transform:translateY(130%);opacity:0;pointer-events:none}
+.dock .btn{margin-inline-start:auto}
+.dock .ico{color:var(--brand)}
+/* booking */
+.bookgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:920px){.bookgrid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px;box-shadow:var(--shadow)}
+.panel h2{font-size:22px;margin-bottom:20px}
+.panel h2+.sub{margin-top:-14px;margin-bottom:20px;color:var(--mut);font-size:15px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.fields .full{grid-column:1/-1}
+.sep{grid-column:1/-1;height:1px;background:var(--line);margin:6px 0}
+@media(max-width:560px){.fields{grid-template-columns:minmax(0,1fr)}.panel{padding:22px}}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.seg label{position:relative;margin:0;border:1.5px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;display:flex;gap:12px;align-items:center;font-size:16px;color:var(--ink);transition:border-color .15s,background .15s}
+.seg input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.seg .ri{width:44px;height:44px;border-radius:12px;background:var(--soft);color:var(--ink2);display:grid;place-items:center;flex:none}
+.seg label:has(input:checked){border-color:var(--brand);background:var(--brand-tint)}
+.seg label:has(input:checked) .ri{background:var(--brand);color:var(--brand-ink)}
+.seg label:has(input:focus-visible){outline:3px solid color-mix(in srgb,var(--brand) 55%,transparent);outline-offset:2px}
+.seg small{display:block;font-weight:400;color:var(--mut);font-size:13.5px;line-height:1.5}
+@media(max-width:480px){.seg{grid-template-columns:minmax(0,1fr)}}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slots label{position:relative;margin:0}
+.slots input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.slots span{display:inline-flex;align-items:center;min-height:44px;padding:6px 15px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;font-weight:500;font-size:15px;background:var(--card);color:var(--ink2);transition:border-color .15s}
+.slots span:hover{border-color:var(--brand)}
+.slots input:checked+span{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.slots input:focus-visible+span{outline:3px solid color-mix(in srgb,var(--brand) 55%,transparent);outline-offset:2px}
+.summary{position:sticky;top:100px}
+.summary h2{display:flex;align-items:center;justify-content:space-between}
+.sline{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.sline .n{flex:1;line-height:1.5}
+.sline .n small{display:block;color:var(--mut);font-size:13px}
+.sline .p{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sline .x{background:none;border:0;cursor:pointer;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:var(--mut);flex:none}
+.sline .x:hover{background:var(--soft);color:var(--danger)}
+.total{display:flex;justify-content:space-between;align-items:baseline;padding-top:16px;font-weight:600}
+.total .big{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
+.done{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.done{grid-template-columns:minmax(0,1fr)}}
+.okbig{width:56px;height:56px;border-radius:50%;background:color-mix(in srgb,var(--ok) 14%,var(--card));color:var(--ok);display:grid;place-items:center;margin-bottom:16px}
+.okbig .ico{width:28px;height:28px;stroke-width:2.2}
+.codebox{border:2px dashed color-mix(in srgb,var(--brand) 45%,var(--line));background:var(--brand-tint);border-radius:16px;padding:18px;text-align:center;margin:18px 0 6px}
+.codebox .code{font-weight:700;direction:ltr;font-size:clamp(28px,5vw,38px);letter-spacing:.08em;line-height:1.3;color:var(--brand)}
+.preps{margin:6px 0 0;padding:0;list-style:none}
+.preps li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);line-height:1.7}
+.preps li:last-child{border:0}
+.preps li .ico{color:var(--sun);margin-top:5px}
+/* results report */
+.rwrap{max-width:880px}
+.report{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:28px;box-shadow:var(--shadow)}
+.report .top{background:var(--brand-deep);color:#fff;padding:24px 28px;display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;align-items:end}
+.report .top b{font-family:"Noto Kufi Arabic";font-size:24px;display:block;line-height:1.5}
+.report section{padding:20px 28px;border-bottom:1px solid var(--line)}
+.report section:last-child{border:0}
+.report h3{font-family:"IBM Plex Sans Arabic";font-size:17px;font-weight:600;margin-bottom:8px}
+.scroll{overflow-x:auto}
+.report table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.report th{text-align:start;font-weight:500;color:var(--mut);font-size:13px;padding:8px;border-bottom:1px solid var(--line)}
+.report td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:start}
+.report tr:last-child td{border:0}
+.report td[dir=ltr]{text-align:right}
+.report td.v{font-weight:700}
+/* bookings */
+.bk{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin-bottom:14px;box-shadow:var(--shadow)}
+.bk .row{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center}
+.bk .who{font-weight:700;font-size:17.5px}
+.bk .cd{margin-inline-start:auto;font-weight:700;direction:ltr;letter-spacing:.05em;color:var(--brand)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:2px 11px;border-radius:999px;font-size:13px;font-weight:600;line-height:1.8}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.st-new{background:color-mix(in srgb,#3b6fd6 12%,var(--card));color:light-dark(#2f5cb8,#9dbaf5)}
+.st-collected{background:color-mix(in srgb,#7a54c9 12%,var(--card));color:light-dark(#6340b0,#c5b1f2)}
+.st-processing{background:var(--sun-tint);color:var(--sun)}
+.st-ready{background:color-mix(in srgb,var(--ok) 12%,var(--card));color:var(--ok)}
+.st-cancelled{background:var(--soft);color:var(--mut)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:16px}
+.track div{font-size:12.5px;color:var(--mut);line-height:1.5}
+.track div::before{content:"";display:block;height:5px;border-radius:5px;background:var(--line);margin-bottom:6px}
+.track div.on{color:var(--ink2);font-weight:500}.track div.on::before{background:var(--brand)}
+.tabs{display:flex;gap:8px;margin:28px 0 20px}
+.stools{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:14px;margin-bottom:18px}
+@media(max-width:700px){.stools{grid-template-columns:minmax(0,1fr)}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px;color:var(--mut)}
+.stats b{display:block;font-size:26px;color:var(--ink);font-weight:700;line-height:1.3}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.line{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.line:last-child{border:0}
+/* sheet */
+.sheet{position:fixed;inset:0;z-index:50;background:rgb(6 20 18/.55);display:flex;justify-content:center;align-items:flex-start;padding:24px 12px;overflow-y:auto}
+.sheet[hidden]{display:none}
+.sheet .panel{width:100%;max-width:880px;box-shadow:var(--shadow-lg)}
+.rrow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,.9fr) minmax(0,1.3fr) 44px;gap:6px;margin-bottom:6px}
+.rrow input{padding:8px 10px;min-height:44px}
+.rrow .x{background:none;border:0;cursor:pointer;color:var(--mut);border-radius:10px;display:grid;place-items:center}
+.rrow .x:hover{background:var(--soft);color:var(--danger)}
+.rrow.h{font-size:12.5px;color:var(--mut);font-weight:500}
+@media(max-width:640px){.rrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rrow.h{display:none}.rrow .x{grid-column:2;justify-self:end}}
+.tgroup{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.tgroup h3{font-family:"IBM Plex Sans Arabic";font-size:16.5px;font-weight:600;margin-bottom:10px}
+#toast{position:fixed;bottom:96px;left:50%;transform:translate(-50%,16px);background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:12px;z-index:60;font-weight:500;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s,transform .3s cubic-bezier(.2,.8,.2,1)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:600px){table{font-size:13.5px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-lab" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-fast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8 12h8"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/></symbol>
+</svg>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#home" aria-label="بصمة، الرئيسية">
+      <span class="mk"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6.2 17.5A8 8 0 0 1 4 12a8 8 0 0 1 13.4-5.9"/><path d="M20 12c0 2.6-.6 5-1.7 7"/><path d="M8.4 19.3A10 10 0 0 0 9 12a3 3 0 0 1 6 0c0 3.2-.6 6.2-1.8 8.8"/><path d="M12 12c0 3.4-.8 6.6-2.3 9.4"/><path d="M7 12a5 5 0 0 1 9.4-2.4"/></svg></span>
+      <span><b data-name>بصمة</b><small>معمل تحاليل · د. بسام عبد الباسط</small></span>
+    </a>
+    <nav id="nav" aria-label="الأقسام">
+      <a href="#home">الرئيسية</a>
+      <a href="#tests">التحاليل والأسعار</a>
+      <a href="#book">الحجز <span class="count" id="navcount" hidden>0</span></a>
+      <a href="#results">نتيجتي</a>
+      <a href="#mine">حجوزاتي</a>
+      <a href="#staff" id="navstaff" hidden>لوحة المعمل</a>
+    </nav>
+    <a class="btn s navcta" href="#book">احجز تحليل</a>
+  </div>
+</header>
+
+<main>
+<!-- HOME -->
+<section class="view" id="v-home">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>تحاليلك بسعر واضح،<br><span>ونتيجتك توصلك لحد موبايلك</span></h1>
+        <p class="lead">اعرف السعر ومحتاج صيام ولا لأ قبل ما تتحرك. احجز في المعمل أو نيجي نسحب العينة في البيت، وافتح نتيجتك بكود الحجز.</p>
+        <form class="search" id="heroFind" role="search">
+          <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+          <label for="hq" class="hide">دوّر على تحليل</label>
+          <input id="hq" type="search" placeholder="اسم التحليل، مثلًا: سكر تراكمي أو CBC" autocomplete="off">
+          <button class="btn" type="submit">دوّر</button>
+        </form>
+        <div class="pop" id="quick"></div>
+        <div class="trust">
+          <div><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg><span><b>سحب من البيت</b>في نفس اليوم</span></div>
+          <div><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg><span><b>٧ص – ١٠م</b>كل يوم</span></div>
+          <div><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><span><b>نتايج متشفرة</b>بالكود ورقم الموبايل</span></div>
+        </div>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <div class="rcard">
+          <div class="top"><span class="av"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg></span><span><b>صورة دم كاملة</b><span>نتيجة جاهزة · النهارده</span></span><span class="okpill"><svg class="ico" style="width:14px;height:14px" aria-hidden="true"><use href="#i-check"/></svg>جاهزة</span></div>
+          <div class="vrow"><span>Hemoglobin</span><b>13.8 g/dL</b><div class="meter" style="--a:25%;--w:45%;--v:52%"><i></i><u></u></div></div>
+          <div class="vrow"><span>WBC</span><b>6.4 ×10³/µL</b><div class="meter" style="--a:20%;--w:50%;--v:40%"><i></i><u></u></div></div>
+          <div class="vrow"><span>Platelets</span><b>245 ×10³/µL</b><div class="meter" style="--a:22%;--w:48%;--v:44%"><i></i><u></u></div></div>
+        </div>
+        <div class="bcard"><div class="k">كود الحجز</div><div class="code">GXJ9W-YT4BN</div><div class="when"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>سحب من البيت · بكرة ٩ص</div></div>
+        <p class="sampleNote">مثال توضيحي بأرقام وهمية</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="shead">
+        <div><h2>الأكثر طلبًا</h2><p>السعر ونوع التحضير لكل تحليل. ضيف اللي محتاجه واحجز مرة واحدة.</p></div>
+        <a class="btn ghost" href="#tests">كل التحاليل<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="plist" id="popular"><div class="empty">جاري تحميل التحاليل…</div></div>
+    </div>
+  </div>
+
+  <div class="band soft">
+    <div class="wrap">
+      <div class="shead"><div><h2>من الحجز للنتيجة في ٣ خطوات</h2></div></div>
+      <div class="steps">
+        <div class="step"><div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></div><h3>اختار تحاليلك</h3><p>من الدليل، وشوف السعر ومحتاج صيام ولا لأ.</p></div>
+        <div class="step"><div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg></div><h3>احجز ميعادك</h3><p>في المعمل أو في البيت، وتاخد كود الحجز على طول.</p></div>
+        <div class="step"><div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg></div><h3>افتح نتيجتك</h3><p>بالكود ورقم موبايلك، من أي مكان ومن غير ما تيجي.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="split">
+        <div class="side">
+          <h2>افتح نتيجتك</h2>
+          <p>اكتب كود الحجز ورقم الموبايل اللي حجزت بيه.</p>
+          <ul>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>النتيجة محفوظة متشفرة</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>مبتتفتحش غير بالكود والرقم مع بعض</li>
+          </ul>
+        </div>
+        <form id="homeR" novalidate>
+          <div class="vf">
+            <div><label for="hsecret">كود الحجز</label><input id="hsecret" dir="ltr" placeholder="XXXXX-XXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
+            <div><label for="hphone">رقم الموبايل</label><input id="hphone" type="tel" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx" autocomplete="tel"></div>
+          </div>
+          <button class="btn" type="submit"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg>اعرض النتيجة</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap prep">
+      <div><h2>قبل ما تيجي</h2><p class="mut" style="margin-top:8px">التحضير الصح بيخلي النتيجة أدق. تعليمات كل تحليل مكتوبة جنبه في الدليل.</p><a class="btn ghost" href="#tests" style="margin-top:22px">شوف تحضير كل تحليل</a></div>
+      <div class="rules">
+        <div class="rule"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg></span><div><h3>الصيام يعني مية بس</h3><p>لو التحليل محتاج صيام، ما تاكلش ولا تشربش أي حاجة غير المية في المدة المكتوبة.</p></div></div>
+        <div class="rule"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg></span><div><h3>كمّل أدويتك</h3><p>خد أدويتك عادي إلا لو طبيبك قال غير كده، وبلّغنا بيها وقت السحب.</p></div></div>
+        <div class="rule"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg></span><div><h3>هات الروشتة لو معاك</h3><p>طلب الطبيب بيساعدنا نتأكد إن التحاليل هي المطلوبة بالظبط.</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band soft">
+    <div class="wrap">
+      <div class="shead"><div><h2>أسئلة بتتكرر</h2></div></div>
+      <div class="faq">
+        <details><summary>مين يقدر يشوف نتيجتي؟</summary><p>النتيجة بتتحفظ متشفرة بكود الحجز ورقم موبايلك مع بعض، ومش بتتفتح من غيرهم. فريق المعمل هو اللي بيدخلها.</p></details>
+        <details><summary>أعرف منين إن النتيجة جهزت؟</summary><p>من صفحة حجوزاتي، كل حجز عليه حالته: جديد، تم سحب العينة، قيد التحليل، النتيجة جاهزة.</p></details>
+        <details><summary>نسيت كود الحجز، أعمل إيه؟</summary><p>الكود محفوظ في صفحة حجوزاتي على نفس الحساب اللي حجزت منه، وتقدر تنسخه من هناك.</p></details>
+        <details><summary>السحب من البيت بيتكلف كام؟</summary><p>رسوم الزيارة ١٠٠ ج.م فوق سعر التحاليل، وبتظهر في ملخص الحجز قبل التأكيد.</p></details>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="cta">
+        <div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg></div>
+        <div><h2 style="font-size:24px">مش قادر تنزل؟ نيجي لحد عندك</h2><p>فريق سحب العينات بيجيلك البيت في الميعاد اللي تختاره. رسوم الزيارة ١٠٠ ج.م.</p></div>
+        <a class="btn" href="#book" data-visit="home">احجز سحب من البيت</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTS -->
+<section class="view" id="v-tests">
+  <div class="phead"><div class="wrap">
+    <h1>التحاليل والأسعار</h1>
+    <p>كل تحليل بسعره ونوع العينة ومحتاج صيام ولا لأ وإمتى النتيجة.</p>
+    <div class="search" role="search"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><label for="q" class="hide">بحث في التحاليل</label><input id="q" type="search" placeholder="اكتب اسم التحليل بالعربي أو الإنجليزي" autocomplete="off"></div>
+  </div></div>
+  <div class="wrap">
+    <div class="filters"><div id="cats" style="display:contents"></div>
+      <label class="switch"><input type="checkbox" id="nofast"> بدون صيام بس</label>
+    </div>
+    <p class="rcount" id="rcount"></p>
+    <div class="list" id="catalog"><div class="empty">جاري تحميل التحاليل…</div></div>
+    <div style="height:120px"></div>
+  </div>
+</section>
+
+<!-- BOOK -->
+<section class="view" id="v-book">
+  <div class="phead"><div class="wrap"><h1>الحجز</h1><p>اختار المكان والميعاد، وخد كود الحجز على طول.</p></div></div>
+  <div class="wrap band" style="padding-top:40px">
+    <div id="bookform" class="bookgrid">
+      <form class="panel" id="bform" novalidate>
+        <h2>فين نسحب العينة؟</h2>
+        <div class="seg" role="radiogroup" aria-label="مكان السحب">
+          <label><input type="radio" name="visit" id="vlab" value="lab" checked><span class="ri"><svg class="ico" aria-hidden="true"><use href="#i-lab"/></svg></span><span>في المعمل<small>بدون رسوم إضافية</small></span></label>
+          <label><input type="radio" name="visit" id="vhome" value="home"><span class="ri"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg></span><span>في البيت<small>رسوم زيارة ١٠٠ ج.م</small></span></label>
+        </div>
+        <div class="fields">
+          <div><label for="bdate">اليوم</label><input id="bdate" type="date" required></div>
+          <div><label for="bage">السن (اختياري)</label><input id="bage" type="number" inputmode="numeric" min="0" max="120"></div>
+          <div class="full"><label id="slotlab">الميعاد</label><div class="slots" id="slots" role="radiogroup" aria-labelledby="slotlab"></div></div>
+          <div class="sep"></div>
+          <div class="full"><label for="bname">الاسم بالكامل</label><input id="bname" autocomplete="name" required></div>
+          <div class="full"><label for="bphone">رقم الموبايل</label><input id="bphone" type="tel" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx" autocomplete="tel" required></div>
+          <div class="full" id="addrwrap" hidden><label for="baddr">العنوان بالتفصيل</label><textarea id="baddr" autocomplete="street-address" placeholder="المنطقة، الشارع، رقم العمارة، الدور والشقة، وعلامة مميزة"></textarea></div>
+          <div class="full"><label for="bnotes">ملاحظات (اختياري)</label><textarea id="bnotes" placeholder="مثلًا: باخد دوا للسيولة، أو محتاج حد يكلمني قبلها"></textarea></div>
+        </div>
+        <p class="err" id="berr" role="alert"></p>
+        <button class="btn" type="submit" id="bsubmit" style="width:100%">أكّد الحجز</button>
+        <p class="note">رقم موبايلك هو اللي هتفتح بيه النتيجة مع كود الحجز، فاكتبه صح.</p>
+      </form>
+      <aside class="panel summary" aria-label="ملخص الحجز">
+        <h2>ملخص الحجز <a class="btn soft s" href="#tests"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>ضيف</a></h2>
+        <div id="blist"></div>
+        <div class="total"><span>الإجمالي</span><span class="big" id="btotal">٠</span></div>
+        <p class="note" id="bfeeNote"></p>
+      </aside>
+    </div>
+    <div id="bdone" hidden></div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="view" id="v-results">
+  <div class="phead"><div class="wrap"><h1>افتح نتيجتك</h1><p>اكتب كود الحجز ورقم الموبايل اللي حجزت بيه.</p></div></div>
+  <div class="wrap band rwrap" style="padding-top:40px">
+    <form class="panel" id="rform" novalidate>
+      <div class="fields">
+        <div><label for="rsecret">كود الحجز</label><input id="rsecret" dir="ltr" placeholder="XXXXX-XXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
+        <div><label for="rphone">رقم الموبايل</label><input id="rphone" type="tel" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx" autocomplete="tel"></div>
+      </div>
+      <p class="err" id="rerr" role="alert"></p>
+      <button class="btn" type="submit" id="rbtn"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg>اعرض النتيجة</button>
+      <p class="note">النتيجة محفوظة متشفرة بالكود ورقم الموبايل، فلازم الاتنين يكونوا صح.</p>
+    </form>
+    <div id="report"></div>
+  </div>
+</section>
+
+<!-- MINE -->
+<section class="view" id="v-mine">
+  <div class="phead"><div class="wrap"><h1>حجوزاتي</h1><p>الحجوزات اللي عملتها من حسابك، وكل حجز وصل لحد فين.</p></div></div>
+  <div class="wrap band rwrap" style="padding-top:40px"><div id="mylist"><div class="empty">جاري التحميل…</div></div></div>
+</section>
+
+<!-- STAFF -->
+<section class="view" id="v-staff">
+  <div class="phead"><div class="wrap"><h1>لوحة المعمل</h1><p>الحجوزات وإدخال النتايج والأسعار. بتظهر لصاحب الصفحة والمحررين بس.</p></div></div>
+  <div class="wrap">
+    <div id="staffdeny" class="empty" style="margin-top:28px" hidden>اللوحة دي لصاحب الصفحة والمحررين بس.</div>
+    <div id="staffbody" hidden>
+      <div class="tabs" role="tablist">
+        <button class="chip" role="tab" id="tabB" aria-pressed="true">الحجوزات</button>
+        <button class="chip" role="tab" id="tabT" aria-pressed="false">التحاليل والأسعار</button>
+      </div>
+      <div id="paneB">
+        <div class="stats" id="sstats"></div>
+        <div class="stools">
+          <div><label for="sq" class="sm">بحث بالاسم أو الكود أو الموبايل</label><input id="sq" type="search" autocomplete="off"></div>
+          <div><label for="sst" class="sm">الحالة</label><select id="sst"><option value="">الكل</option></select></div>
+          <div><label for="sdate" class="sm">اليوم</label><input id="sdate" type="date"></div>
+        </div>
+        <div id="slist"><div class="empty">جاري التحميل…</div></div>
+      </div>
+      <div id="paneT" hidden>
+        <form class="panel" id="tform" novalidate style="margin-bottom:20px">
+          <h2 id="tformTitle">ضيف تحليل</h2>
+          <div class="fields">
+            <div><label for="tar">الاسم بالعربي</label><input id="tar"></div>
+            <div><label for="ten">الاسم بالإنجليزي</label><input id="ten" dir="ltr"></div>
+            <div><label for="tcat">القسم</label><input id="tcat" list="catlist" placeholder="مثلًا: هرمونات"><datalist id="catlist"></datalist></div>
+            <div><label for="ttube">نوع العينة</label><select id="ttube"></select></div>
+            <div class="full"><label for="tprep">التحضير</label><input id="tprep" placeholder="مثلًا: لا يحتاج صيام"></div>
+            <div><label for="ttat">النتيجة خلال</label><input id="ttat" placeholder="مثلًا: نفس اليوم"></div>
+            <div><label for="tprice">السعر بالجنيه</label><input id="tprice" type="number" min="0" inputmode="numeric"></div>
+          </div>
+          <p class="err" id="terr" role="alert"></p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn" type="submit">احفظ التحليل</button>
+            <button class="btn ghost" type="button" id="tcancel" hidden>إلغاء التعديل</button>
+          </div>
+        </form>
+        <div class="panel" id="tlist" style="padding:6px 24px"></div>
+      </div>
+      <div style="height:48px"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><a class="logo" href="#home" aria-label="بصمة، الرئيسية"><span class="mk"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6.2 17.5A8 8 0 0 1 4 12a8 8 0 0 1 13.4-5.9"/><path d="M20 12c0 2.6-.6 5-1.7 7"/><path d="M8.4 19.3A10 10 0 0 0 9 12a3 3 0 0 1 6 0c0 3.2-.6 6.2-1.8 8.8"/><path d="M12 12c0 3.4-.8 6.6-2.3 9.4"/><path d="M7 12a5 5 0 0 1 9.4-2.4"/></svg></span><span><b data-name>بصمة</b><small>معمل تحاليل طبية</small></span></a><p class="sm" style="margin-top:14px;max-width:24em">النتيجة لا تغني عن استشارة الطبيب المعالج.</p></div>
+    <div><h4>مواعيد العمل</h4><p>يوميًا ٧ الصبح لـ ١٠ بالليل<br>الجمعة من ١ الظهر</p></div>
+    <div><h4>العنوان</h4><p>إدفو، أسوان</p></div>
+    <div><h4>المدير الطبي</h4><p>د. بسام عبد الباسط</p></div>
+    <div class="fine"><span>بصمة، معمل تحاليل طبية بإدفو</span><span>بإشراف د. بسام عبد الباسط</span></div>
+  </div>
+</footer>
+
+<div class="dock" id="dock" hidden>
+  <svg class="ico" aria-hidden="true"><use href="#i-lab"/></svg>
+  <span><b id="dcount">0</b> تحليل · <b id="dsum">0</b></span>
+  <a class="btn s" href="#book">كمّل الحجز</a>
+</div>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="shTitle">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px"><h2 id="shTitle" style="margin:0">إدخال النتيجة</h2><button class="btn ghost s" id="shClose" type="button" style="margin-inline-start:auto">إغلاق</button></div>
+    <p class="mut sm" id="shWho" style="margin-bottom:16px"></p>
+    <div id="shBody"></div>
+    <label for="shNotes">ملاحظات للمريض (اختياري)</label>
+    <textarea id="shNotes"></textarea>
+    <p class="err" id="shErr" role="alert"></p>
+    <button class="btn" id="shSave" type="button">احفظ النتيجة وخليها جاهزة</button>
+    <p class="note">النتيجة بتتشفر بكود الحجز ورقم الموبايل قبل ما تتحفظ.</p>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=n=>Number(n||0).toLocaleString('ar-EG');
+const egp=n=>num(n)+' ج.م';
+const ic=n=>`<svg class="ico" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const HOME_FEE=100;
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const fmtDate=s=>{if(!s)return'';const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'})};
+let toastT;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600)}
+
+const TUBES={edta:'دم، أنبوبة EDTA',sst:'دم، أنبوبة سيرم',fluoride:'دم، أنبوبة فلورايد',citrate:'دم، أنبوبة سترات',urine:'بول، كوب معقم',stool:'براز، كوب نظيف'};
+const STATUS={new:'جديد',collected:'تم سحب العينة',processing:'قيد التحليل',ready:'النتيجة جاهزة',cancelled:'ملغي'};
+const ORDER=['new','collected','processing','ready'];
+const SLOTS={lab:['٧–٩ صباحًا','٩–١١ صباحًا','١١ص–١ظ','١–٤ عصرًا','٤–٧ مساءً','٧–١٠ مساءً'],home:['٧–٩ صباحًا','٩–١١ صباحًا','١١ص–١ظ','١–٤ عصرًا','٤–٧ مساءً']};
+const TPL={cbc:[['Hemoglobin','g/dL'],['RBC','×10⁶/µL'],['WBC','×10³/µL'],['Platelets','×10³/µL'],['Hematocrit','%']],lipid:[['Total cholesterol','mg/dL'],['Triglycerides','mg/dL'],['HDL cholesterol','mg/dL'],['LDL cholesterol','mg/dL']],liver:[['ALT','U/L'],['AST','U/L'],['Total bilirubin','mg/dL'],['Albumin','g/dL']],kidney:[['Creatinine','mg/dL'],['Urea','mg/dL']],fbs:[['Fasting glucose','mg/dL']],ppbs:[['2-hour postprandial glucose','mg/dL']],hba1c:[['HbA1c','%']],tsh:[['TSH','µIU/mL']],vitd:[['25-OH Vitamin D','ng/mL']],b12:[['Vitamin B12','pg/mL']],ferritin:[['Ferritin','ng/mL']],iron:[['Serum iron','µg/dL']],pt:[['Prothrombin time','sec'],['INR','']],crp:[['CRP','mg/L']],psa:[['Total PSA','ng/mL']],testo:[['Total testosterone','ng/dL']],hcv:[['HCV antibody','']],hbsag:[['HBsAg','']],hcg:[['β-hCG','mIU/mL']]};
+const POPULAR=['cbc','hba1c','vitd','tsh','lipid','fbs'];
+const QUICK=['hba1c','cbc','vitd','tsh'];
+const isFast=p=>/صيام/.test(p||'')&&!/لا يحتاج/.test(p||'');
+
+/* state */
+let tests=[],testsLoaded=false,db=null,user=null,uid=null,isAdmin=false,mine={},allB=[],cat='';
+let basket=[];try{basket=JSON.parse(localStorage.getItem('basma-basket')||'[]')}catch(e){}
+const saveBasket=()=>{try{localStorage.setItem('basma-basket',JSON.stringify(basket))}catch(e){}};
+const byId=id=>tests.find(t=>t.id===id);
+
+/* crypto */
+const enc=new TextEncoder(),dec=new TextDecoder();
+const toLatin=s=>String(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+const normCode=s=>toLatin(s).toUpperCase().replace(/[^0-9A-Z]/g,'');
+const normPhone=s=>{let d=toLatin(s).replace(/\D/g,'');if(d.startsWith('0020'))d=d.slice(4);else if(d.startsWith('20')&&d.length===12)d=d.slice(2);return d.slice(-10)};
+const phoneOk=s=>/^1[0125]\d{8}$/.test(normPhone(s));
+const AL='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+const newCode=()=>{const r=crypto.getRandomValues(new Uint8Array(10));let s='';r.forEach((b,i)=>{s+=AL[b&31];if(i===4)s+='-'});return s};
+const hex=u=>Array.from(u,b=>b.toString(16).padStart(2,'0')).join('');
+const b64=u=>{let s='';for(let i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)};
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function derive(code,phone){
+  const base=await crypto.subtle.importKey('raw',enc.encode(normCode(code)+'|'+normPhone(phone)),'PBKDF2',false,['deriveBits']);
+  const bits=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode('qatra-lab-results-v1'),iterations:250000,hash:'SHA-256'},base,512));
+  const key=await crypto.subtle.importKey('raw',bits.slice(0,32),'AES-GCM',false,['encrypt','decrypt']);
+  return{key,id:hex(bits.slice(32,48))};
+}
+async function seal(obj,key){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify(obj))));return{v:1,iv:b64(iv),ct:b64(ct)}}
+async function unseal(d,key){const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(d.iv)},key,unb64(d.ct));return JSON.parse(dec.decode(pt))}
+
+/* routing */
+const VIEWS=['home','tests','book','results','mine','staff'];
+const cur=()=>{const v=location.hash.slice(1);return VIEWS.includes(v)?v:'home'};
+function route(){
+  const v=cur();
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  dockState();if(v==='book')renderBook();
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+document.querySelectorAll('[data-visit=home]').forEach(a=>a.addEventListener('click',()=>{$('vhome').checked=true;visitChanged()}));
+const goSearch=q=>{$('q').value=q;cat='';location.hash='#tests';renderCatalog()};
+$('heroFind').addEventListener('submit',e=>{e.preventDefault();goSearch($('hq').value.trim())});
+$('quick').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)goSearch(b.dataset.q)});
+
+/* catalogue */
+function toggle(id){basket=basket.includes(id)?basket.filter(x=>x!==id):[...basket,id];saveBasket();renderCatalog();
+  const t=byId(id);if(t)toast(basket.includes(id)?'اتضاف '+t.ar+' للحجز':'اتشال '+t.ar+' من الحجز')}
+const addBtn=t=>{const inB=basket.includes(t.id);return`<button class="add" type="button" data-add="${esc(t.id)}" aria-pressed="${inB}" aria-label="${inB?'شيل':'ضيف'} ${esc(t.ar)}">${ic(inB?'check':'plus')}</button>`};
+const prepTag=t=>{const f=isFast(t.prep);return`<span class="tag ${f?'fast':'free'}">${ic(f?'clock':'check')}${esc(t.prep)}</span>`};
+function trow(t){
+  return`<div class="trow${basket.includes(t.id)?' in':''}">
+  <div><h3>${esc(t.ar)}</h3><div class="en">${esc(t.en)}</div></div>
+  <div class="meta">${prepTag(t)}<span class="tag">${ic('drop')}${esc(TUBES[t.tube]||'')}</span><span class="tag">${ic('cal')}النتيجة ${esc(t.tat)}</span></div>
+  <div class="price">${esc(num(t.price))} <small>ج.م</small></div>${addBtn(t)}</div>`;
+}
+function renderCatalog(){
+  if(!testsLoaded)return;
+  const q=$('q').value.trim().toLowerCase(),nf=$('nofast').checked;
+  const cats=[...new Set(tests.map(t=>t.cat).filter(Boolean))];
+  $('cats').innerHTML=['',...cats].map(c=>`<button class="chip" type="button" data-cat="${esc(c)}" aria-pressed="${c===cat}">${esc(c||'الكل')}</button>`).join('');
+  const list=tests.filter(t=>(!cat||t.cat===cat)&&(!nf||!isFast(t.prep))&&(!q||[t.ar,t.en,t.cat].join(' ').toLowerCase().includes(q)));
+  $('rcount').textContent=list.length?num(list.length)+' تحليل':'';
+  $('catalog').innerHTML=list.length?list.map(trow).join(''):`<div class="empty" style="border:0">${tests.length?'مفيش تحليل بالاسم ده. جرّب كلمة تانية أو شيل الفلاتر.':'لسه مفيش تحاليل في الدليل.'}</div>`;
+  const pop=POPULAR.map(byId).filter(Boolean);
+  $('popular').innerHTML=(pop.length?pop:tests.slice(0,6)).map(t=>`<div class="pitem"><div class="nm"><b>${esc(t.ar)}</b><span>${esc(isFast(t.prep)?'محتاج صيام':'من غير صيام')} · النتيجة ${esc(t.tat)}</span></div><span class="price">${esc(num(t.price))} <small>ج.م</small></span>${addBtn(t)}</div>`).join('')||'<div class="empty">لسه مفيش تحاليل في الدليل.</div>';
+  $('quick').innerHTML='<span>الأكثر بحثًا:</span>'+QUICK.map(byId).filter(Boolean).map(t=>`<button type="button" data-q="${esc(t.ar)}">${esc(t.ar)}</button>`).join('');
+  $('catlist').innerHTML=cats.map(c=>`<option value="${esc(c)}">`).join('');
+  renderDock();
+}
+$('q').addEventListener('input',renderCatalog);
+$('nofast').addEventListener('change',renderCatalog);
+$('cats').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;cat=b.dataset.cat;renderCatalog()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b)toggle(b.dataset.add)});
+const basketTotal=()=>basket.map(byId).filter(Boolean).reduce((s,t)=>s+Number(t.price||0),0);
+function dockState(){const v=cur();$('dock').hidden=!(basket.filter(byId).length&&(v==='tests'||v==='home'))}
+function renderDock(){
+  const n=basket.filter(byId).length;
+  $('dcount').textContent=num(n);$('dsum').textContent=egp(basketTotal());
+  $('navcount').hidden=!n;$('navcount').textContent=num(n);dockState();
+}
+
+/* booking */
+const visitType=()=>$('vhome').checked?'home':'lab';
+function visitChanged(){
+  const v=visitType();$('addrwrap').hidden=v!=='home';
+  const prev=(document.querySelector('input[name=slot]:checked')||{}).value;
+  const list=SLOTS[v],sel=list.includes(prev)?prev:list[0];
+  $('slots').innerHTML=list.map((s,i)=>`<label><input type="radio" name="slot" id="slot${i}" value="${esc(s)}"${s===sel?' checked':''}><span>${esc(s)}</span></label>`).join('');
+  renderBook();
+}
+$('vlab').addEventListener('change',visitChanged);$('vhome').addEventListener('change',visitChanged);
+$('bdate').min=today();if(!$('bdate').value)$('bdate').value=today();
+function renderBook(){
+  const items=basket.map(byId).filter(Boolean);
+  $('blist').innerHTML=items.length?items.map(t=>`<div class="sline"><span class="n">${esc(t.ar)}<small>${esc(isFast(t.prep)?'محتاج صيام':'من غير صيام')}</small></span><span class="p">${esc(egp(t.price))}</span><button class="x" type="button" data-rm="${esc(t.id)}" aria-label="شيل ${esc(t.ar)}">${ic('x')}</button></div>`).join(''):`<div class="empty" style="padding:22px">${testsLoaded?'لسه ما اخترتش تحاليل. <a href="#tests">اختار من الدليل</a>':'جاري تحميل التحاليل…'}</div>`;
+  const fee=visitType()==='home'&&items.length?HOME_FEE:0;
+  $('btotal').textContent=egp(basketTotal()+fee);
+  $('bfeeNote').textContent=fee?'شامل رسوم الزيارة المنزلية '+egp(fee):'';
+}
+$('blist').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;basket=basket.filter(x=>x!==b.dataset.rm);saveBasket();renderBook();renderCatalog()});
+
+$('bform').addEventListener('submit',async e=>{
+  e.preventDefault();const err=$('berr');err.textContent='';
+  const items=basket.map(byId).filter(Boolean);
+  const name=$('bname').value.trim(),phone=$('bphone').value.trim(),date=$('bdate').value,slot=(document.querySelector('input[name=slot]:checked')||{}).value,type=visitType(),addr=$('baddr').value.trim();
+  if(!items.length)return err.textContent='اختار تحليل واحد على الأقل من دليل التحاليل.';
+  if(!date||date<today())return err.textContent='اختار يوم من النهارده أو بعده.';
+  if(!slot)return err.textContent='اختار الميعاد.';
+  if(name.length<3)return err.textContent='اكتب الاسم بالكامل.';
+  if(!phoneOk(phone))return err.textContent='اكتب رقم موبايل مصري صحيح، مثلًا 01012345678.';
+  if(type==='home'&&addr.length<8)return err.textContent='اكتب العنوان بالتفصيل عشان نوصلك.';
+  if(!db||!uid)return err.textContent='الحجز محتاج تكون مسجّل دخولك في Claude ومعاك صلاحية استخدام الصفحة.';
+  const btn=$('bsubmit');btn.disabled=true;btn.textContent='بنحفظ الحجز…';
+  const code=newCode(),bid='b'+hex(crypto.getRandomValues(new Uint8Array(8)));
+  const fee=type==='home'?HOME_FEE:0;
+  const b={code,name,phone:'0'+normPhone(phone),age:$('bage').value?Number($('bage').value):null,type,address:type==='home'?addr:'',date,slot,notes:$('bnotes').value.trim(),
+    tests:items.map(t=>({id:t.id,ar:t.ar,en:t.en,cat:t.cat||'',price:Number(t.price||0),prep:t.prep})),fee,total:basketTotal()+fee,status:'new',createdAt:new Date().toISOString()};
+  const ref=db.doc('bookings/'+uid);
+  try{
+    try{await ref.update({items:{[bid]:b}})}
+    catch(x){if(x&&x.code==='invalid_argument')await ref.set({items:{[bid]:b}});else throw x}
+    showDone(b);basket=[];saveBasket();renderCatalog();
+    ['bname','bphone','bage','baddr','bnotes'].forEach(i=>$(i).value='');
+  }catch(x){
+    err.textContent=x&&x.code==='quota_exceeded'?'قاعدة البيانات اتملت. كلّم المعمل.':'الحجز ما اتحفظش. ممكن صلاحيتك على الصفحة مشاهدة بس، أو جرّب تاني.';
+  }finally{btn.disabled=false;btn.textContent='أكّد الحجز'}
+});
+function showDone(b){
+  const preps=[...new Set(b.tests.map(t=>t.prep).filter(Boolean))];
+  $('bookform').hidden=true;const d=$('bdone');d.hidden=false;
+  d.innerHTML=`<div class="done"><div class="panel"><div class="okbig">${ic('check')}</div><h2 style="margin-bottom:6px">اتحجز</h2>
+  <p class="mut">${esc(b.type==='home'?'هنجيلك':'مستنينك في المعمل')} ${esc(fmtDate(b.date))}، ${esc(b.slot)}</p>
+  <div class="codebox"><div class="sm mut">كود الحجز</div><div class="code">${esc(b.code)}</div></div>
+  <p class="note" style="margin-top:4px">هتفتح بيه النتيجة مع رقم موبايلك، فاحتفظ بيه.</p>
+  <p class="sm" style="margin-top:12px">${esc(b.tests.map(t=>t.ar).join('، '))} · <b>${esc(egp(b.total))}</b></p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn" type="button" id="copyCode">${ic('copy')}انسخ الكود</button><a class="btn ghost" href="#mine">حجوزاتي</a></div></div>
+  <div class="panel"><h2>قبل السحب</h2><ul class="preps">${preps.map(p=>`<li>${ic('info')}<span>${esc(p)}</span></li>`).join('')}</ul>
+  <p class="note">لو بتاخد أدوية، كمّلها عادي إلا لو طبيبك قال غير كده، وبلّغنا بيها وقت السحب.</p>
+  <button class="btn soft s" type="button" id="newBook" style="margin-top:16px">حجز جديد</button></div></div>`;
+  $('copyCode').onclick=()=>navigator.clipboard.writeText(b.code).then(()=>toast('اتنسخ الكود')).catch(()=>toast('انسخه يدوي من فوق'));
+  $('newBook').onclick=()=>{d.hidden=true;$('bookform').hidden=false;location.hash='#tests'};
+  window.scrollTo(0,0);
+}
+
+/* results */
+function reportHtml(r,code){
+  return`<div class="report"><div class="top"><div><span class="sm" style="opacity:.8">تقرير نتيجة</span><b>${esc(r.name)}</b></div><div class="sm" style="text-align:end;opacity:.9">كود <span class="ltr">${esc(code)}</span><br>${esc(fmtDate(r.date))}</div></div>
+  ${(r.tests||[]).map(t=>`<section><h3>${esc(t.ar)} <span class="sm mut ltr">${esc(t.en)}</span></h3><div class="scroll"><table><thead><tr><th>البند</th><th>النتيجة</th><th>الوحدة</th><th>المعدل الطبيعي</th></tr></thead><tbody>
+  ${(t.rows||[]).map(x=>`<tr><td dir="ltr">${esc(x.p)}</td><td class="v" dir="ltr">${esc(x.v)}</td><td dir="ltr">${esc(x.u)}</td><td dir="ltr">${esc(x.r)}</td></tr>`).join('')}</tbody></table></div></section>`).join('')}
+  ${r.notes?`<section><b>ملاحظات المعمل:</b> ${esc(r.notes)}</section>`:''}
+  <section class="sm mut">صدرت ${esc(new Date(r.issued||Date.now()).toLocaleString('ar-EG'))}. اعرض النتيجة على طبيبك المعالج، هو اللي يفسرها مع حالتك.</section></div>`;
+}
+async function lookup(code,phone){
+  const err=$('rerr');err.textContent='';$('report').innerHTML='';
+  if(normCode(code).length!==10)return err.textContent='الكود ١٠ حروف وأرقام، زي اللي ظهرلك وقت الحجز.';
+  if(!phoneOk(phone))return err.textContent='اكتب رقم الموبايل اللي حجزت بيه.';
+  if(!crypto.subtle)return err.textContent='المتصفح ده مش بيدعم فتح النتايج المتشفرة.';
+  if(!db)return err.textContent='فتح النتيجة محتاج تكون مسجّل دخولك في Claude.';
+  const btn=$('rbtn');btn.disabled=true;
+  try{
+    const {key,id}=await derive(code,phone);
+    const s=await db.doc('results/'+id).get();
+    if(!s.exists){err.textContent='مفيش نتيجة جاهزة بالكود والرقم دول لسه. اتأكد منهم، أو استنى رسالة المعمل.';return}
+    const r=await unseal(s.data(),key);const c=normCode(code);
+    $('report').innerHTML=reportHtml(r,c.slice(0,5)+'-'+c.slice(5));
+  }catch(x){err.textContent='ما قدرناش نفتح النتيجة. جرّب تاني.'}
+  finally{btn.disabled=false}
+}
+$('rform').addEventListener('submit',e=>{e.preventDefault();lookup($('rsecret').value,$('rphone').value)});
+$('homeR').addEventListener('submit',e=>{e.preventDefault();$('rsecret').value=$('hsecret').value;$('rphone').value=$('hphone').value;$('hsecret').value='';location.hash='#results';lookup($('rsecret').value,$('rphone').value)});
+
+/* bookings */
+function bookingCard(b,staff){
+  const st=STATUS[b.status]?b.status:'new',k=ORDER.indexOf(st);
+  return`<div class="bk" data-bid="${esc(b.bid)}" data-owner="${esc(b.owner||'')}"><div class="row">
+  <span class="who">${esc(b.name)}</span><span class="pill st-${st}">${esc(STATUS[st])}</span>
+  <span class="cd">${esc(b.code)}</span></div>
+  <p class="sm mut" style="margin-top:4px">${esc(b.type==='home'?'سحب من البيت':'في المعمل')} · ${esc(fmtDate(b.date))} · ${esc(b.slot)}</p>
+  <div class="tags">${(b.tests||[]).map(t=>`<span class="tag">${esc(t.ar)}</span>`).join('')}</div>
+  ${st!=='cancelled'?`<div class="track" aria-hidden="true">${ORDER.map((s,i)=>`<div class="${i<=k?'on':''}">${esc(STATUS[s])}</div>`).join('')}</div>`:''}
+  ${staff?`<div class="row sm" style="margin-top:14px;color:var(--ink2)"><span class="ltr">${esc(b.phone)}</span>${b.age!=null?`<span>السن: ${esc(num(b.age))}</span>`:''}<span>الإجمالي: ${esc(egp(b.total))}</span></div>
+  ${b.address?`<p class="sm" style="margin-top:6px">العنوان: ${esc(b.address)}</p>`:''}${b.notes?`<p class="sm mut" style="margin-top:4px">ملاحظات: ${esc(b.notes)}</p>`:''}
+  <div class="row" style="margin-top:14px"><label class="sm" style="margin:0" for="st-${esc(b.bid)}">الحالة</label><select id="st-${esc(b.bid)}" data-status style="width:auto;min-width:180px;min-height:44px">${Object.entries(STATUS).map(([k2,v])=>`<option value="${k2}"${k2===st?' selected':''}>${v}</option>`).join('')}</select>
+  <button class="btn s" type="button" data-result>${ic('file')}${st==='ready'?'عدّل النتيجة':'إدخال النتيجة'}</button></div>`
+  :`<div class="row sm" style="margin-top:14px"><span>الإجمالي: <b>${esc(egp(b.total))}</b></span><span style="margin-inline-start:auto;display:flex;gap:8px">${st==='ready'?'<a class="btn s" href="#results">اعرض النتيجة</a>':''}<button class="btn ghost s" type="button" data-copy="${esc(b.code)}">${ic('copy')}انسخ الكود</button></span></div>`}
+  </div>`;
+}
+function renderMine(){
+  const el=$('mylist');
+  if(!db||!uid){el.innerHTML='<div class="empty">حجوزاتك بتظهر هنا لما تكون مسجّل دخولك في Claude.</div>';return}
+  const list=Object.entries(mine||{}).map(([bid,b])=>({...b,bid})).sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
+  el.innerHTML=list.length?list.map(b=>bookingCard(b,false)).join(''):'<div class="empty">لسه ما عملتش حجوزات. <a href="#tests">اختار تحاليلك</a></div>';
+}
+$('mylist').addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b)navigator.clipboard.writeText(b.dataset.copy).then(()=>toast('اتنسخ الكود')).catch(()=>toast('انسخه يدوي'))});
+
+/* staff */
+$('sst').innerHTML+=Object.entries(STATUS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+$('ttube').innerHTML=Object.entries(TUBES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+function renderStaff(){
+  const q=$('sq').value.trim().toLowerCase(),st=$('sst').value,d=$('sdate').value;
+  const t=today();const cnt=s=>allB.filter(b=>b.status===s).length;
+  $('sstats').innerHTML=`<div><b>${num(allB.filter(b=>b.date===t).length)}</b>حجز النهارده</div><div><b>${num(cnt('new'))}</b>جديد</div><div><b>${num(cnt('processing')+cnt('collected'))}</b>شغالين عليه</div><div><b>${num(cnt('ready'))}</b>نتيجة جاهزة</div>`;
+  const list=allB.filter(b=>(!st||b.status===st)&&(!d||b.date===d)&&(!q||[b.name,b.code,b.phone].join(' ').toLowerCase().includes(q)))
+    .sort((a,b)=>(a.date+a.slot).localeCompare(b.date+b.slot)||String(a.createdAt).localeCompare(String(b.createdAt)));
+  $('slist').innerHTML=list.length?list.map(b=>bookingCard(b,true)).join(''):'<div class="empty">مفيش حجوزات بالفلتر ده.</div>';
+}
+['sq','sst','sdate'].forEach(i=>$(i).addEventListener('input',renderStaff));
+$('slist').addEventListener('change',async e=>{
+  const s=e.target.closest('[data-status]');if(!s)return;const card=s.closest('.bk');
+  try{await db.doc('bookings/'+card.dataset.owner).update({items:{[card.dataset.bid]:{status:s.value}}});toast('اتحدثت الحالة')}
+  catch(x){toast('الحالة ما اتحدثتش، جرّب تاني')}
+});
+$('slist').addEventListener('click',e=>{const b=e.target.closest('[data-result]');if(!b)return;const card=b.closest('.bk');openSheet(allB.find(x=>x.bid===card.dataset.bid&&x.owner===card.dataset.owner))});
+$('tabB').onclick=()=>{$('tabB').setAttribute('aria-pressed','true');$('tabT').setAttribute('aria-pressed','false');$('paneB').hidden=false;$('paneT').hidden=true};
+$('tabT').onclick=()=>{$('tabT').setAttribute('aria-pressed','true');$('tabB').setAttribute('aria-pressed','false');$('paneT').hidden=false;$('paneB').hidden=true;renderTList()};
+
+let sheetB=null,sheetTests=[];
+const rrow=(x={})=>`<div class="rrow"><input placeholder="البند" value="${esc(x.p)}" data-f="p" dir="ltr" aria-label="البند"><input placeholder="النتيجة" value="${esc(x.v)}" data-f="v" dir="ltr" aria-label="النتيجة"><input placeholder="الوحدة" value="${esc(x.u)}" data-f="u" dir="ltr" aria-label="الوحدة"><input placeholder="المعدل الطبيعي" value="${esc(x.r)}" data-f="r" dir="ltr" aria-label="المعدل الطبيعي"><button class="x" type="button" data-delrow aria-label="امسح السطر">${ic('x')}</button></div>`;
+function drawSheet(){
+  $('shBody').innerHTML=sheetTests.map((t,i)=>`<div class="tgroup" data-ti="${i}"><h3>${esc(t.ar)} <span class="sm mut ltr">${esc(t.en)}</span></h3>
+  <div class="rrow h"><span>البند</span><span>النتيجة</span><span>الوحدة</span><span>المعدل الطبيعي</span><span></span></div>
+  <div data-rows>${t.rows.map(rrow).join('')}</div><button class="btn soft s" type="button" data-addrow>${ic('plus')}سطر</button></div>`).join('');
+}
+function readSheet(){document.querySelectorAll('#shBody .tgroup').forEach(g=>{const t=sheetTests[g.dataset.ti];t.rows=[...g.querySelectorAll('.rrow:not(.h)')].map(r=>{const o={};r.querySelectorAll('[data-f]').forEach(i=>o[i.dataset.f]=i.value.trim());return o}).filter(o=>o.p||o.v)})}
+const closeSheet=()=>{$('sheet').hidden=true;sheetB=null};
+async function openSheet(b){
+  if(!b)return;sheetB=b;$('shErr').textContent='';$('shNotes').value='';
+  $('shWho').textContent=b.name+' · '+b.code+' · '+fmtDate(b.date);
+  sheetTests=(b.tests||[]).map(t=>({id:t.id,ar:t.ar,en:t.en,rows:(TPL[t.id]||[[t.en,'']]).map(([p,u])=>({p,v:'',u,r:''}))}));
+  drawSheet();$('sheet').hidden=false;$('shClose').focus();
+  try{const {key,id}=await derive(b.code,b.phone);const s=await db.doc('results/'+id).get();
+    if(s.exists&&sheetB===b){const r=await unseal(s.data(),key);sheetTests=r.tests.map(t=>({...t,rows:t.rows.map(x=>({...x}))}));$('shNotes').value=r.notes||'';drawSheet();toast('دي النتيجة المحفوظة، تقدر تعدلها')}}catch(x){}
+}
+$('shClose').onclick=closeSheet;
+$('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))closeSheet();
+  const a=e.target.closest('[data-addrow]');if(a){a.previousElementSibling.insertAdjacentHTML('beforeend',rrow());a.previousElementSibling.lastElementChild.querySelector('input').focus()}
+  const d=e.target.closest('[data-delrow]');if(d)d.closest('.rrow').remove()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden)closeSheet()});
+$('shSave').onclick=async()=>{
+  const b=sheetB;if(!b)return;readSheet();
+  if(!sheetTests.some(t=>t.rows.some(r=>r.v)))return $('shErr').textContent='اكتب نتيجة بند واحد على الأقل.';
+  const btn=$('shSave');btn.disabled=true;btn.textContent='بنشفّر ونحفظ…';
+  try{
+    const {key,id}=await derive(b.code,b.phone);
+    await db.doc('results/'+id).set(await seal({name:b.name,date:b.date,tests:sheetTests,notes:$('shNotes').value.trim(),issued:new Date().toISOString()},key));
+    await db.doc('bookings/'+b.owner).update({items:{[b.bid]:{status:'ready'}}});
+    toast('النتيجة اتحفظت والحجز بقى جاهز');closeSheet();
+  }catch(x){$('shErr').textContent='ما اتحفظتش. جرّب تاني.'}
+  finally{btn.disabled=false;btn.textContent='احفظ النتيجة وخليها جاهزة'}
+};
+
+let editing=null;
+function renderTList(){
+  $('tlist').innerHTML=tests.length?tests.map(t=>`<div class="line"><div style="flex:1 1 240px"><b>${esc(t.ar)}</b> <span class="sm mut ltr">${esc(t.en)}</span><div class="sm mut">${esc(t.cat)} · ${esc(t.prep)}</div></div><span class="price">${esc(num(t.price))} <small>ج.م</small></span><button class="btn ghost s" type="button" data-edit="${esc(t.id)}">تعديل</button><button class="btn ghost s" type="button" data-del="${esc(t.id)}">حذف</button></div>`).join(''):'<div class="empty" style="margin:16px 0">لسه مفيش تحاليل.</div>';
+}
+function fillT(t){editing=t?t.id:null;$('tformTitle').textContent=t?'تعديل: '+t.ar:'ضيف تحليل';$('tcancel').hidden=!t;
+  $('tar').value=t?.ar||'';$('ten').value=t?.en||'';$('tcat').value=t?.cat||'';$('ttube').value=t?.tube||'sst';$('tprep').value=t?.prep||'';$('ttat').value=t?.tat||'';$('tprice').value=t?.price??'';$('terr').textContent=''}
+$('tlist').addEventListener('click',async e=>{
+  const ed=e.target.closest('[data-edit]');if(ed){fillT(byId(ed.dataset.edit));$('tform').scrollIntoView({behavior:'smooth'});return}
+  const del=e.target.closest('[data-del]');if(!del)return;
+  if(del.dataset.armed!=='1'){del.dataset.armed='1';del.textContent='اضغط تاني للتأكيد';setTimeout(()=>{if(del.isConnected){del.dataset.armed='';del.textContent='حذف'}},4000);return}
+  try{await db.doc('tests/'+del.dataset.del).delete();toast('اتحذف التحليل')}catch(x){toast('ما اتحذفش، جرّب تاني')}
+});
+$('tcancel').onclick=()=>fillT(null);
+$('tform').addEventListener('submit',async e=>{
+  e.preventDefault();const err=$('terr');err.textContent='';
+  const t={ar:$('tar').value.trim(),en:$('ten').value.trim(),cat:$('tcat').value.trim(),tube:$('ttube').value,prep:$('tprep').value.trim(),tat:$('ttat').value.trim(),price:Number($('tprice').value)};
+  if(!t.ar||!t.en)return err.textContent='اكتب الاسم بالعربي والإنجليزي.';
+  if($('tprice').value===''||!(t.price>=0))return err.textContent='اكتب السعر.';
+  const id=editing||(t.en.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'t')+'-'+hex(crypto.getRandomValues(new Uint8Array(2)));
+  const old=editing?byId(editing):null;t.order=old?.order??(tests.reduce((m,x)=>Math.max(m,x.order||0),0)+1);
+  try{await db.doc('tests/'+id).set(t);toast('اتحفظ التحليل');fillT(null)}catch(x){err.textContent='ما اتحفظش. جرّب تاني.'}
+});
+
+/* boot */
+route();visitChanged();
+const loadTimer=setTimeout(()=>{if(!testsLoaded){$('catalog').innerHTML=$('popular').innerHTML='<div class="empty">التحاليل مش بتحمّل دلوقتي. لو مش مسجّل دخولك في Claude، سجّل وارجع.</div>'}},10000);
+(async()=>{
+  const [d,u]=await Promise.all([window.claude?.use?.('db')??null,window.claude?.use?.('user')??null]);
+  db=d;user=u;
+  if(!db){clearTimeout(loadTimer);$('catalog').innerHTML=$('popular').innerHTML='<div class="empty">الدليل محتاج تكون مسجّل دخولك في Claude.</div>';renderMine();return}
+  db.collection('tests').onSnapshot(s=>{
+    tests=s.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>(a.order||999)-(b.order||999));
+    if(!s.metadata.fromCache||tests.length){testsLoaded=true;clearTimeout(loadTimer)}
+    renderCatalog();renderBook();if(isAdmin)renderTList();
+  },()=>{clearTimeout(loadTimer);$('catalog').innerHTML='<div class="empty">حصلت مشكلة في تحميل التحاليل.</div>'});
+  try{uid=user?await user.id():null}catch(x){uid=null}
+  if(uid){db.doc('bookings/'+uid).onSnapshot(s=>{mine=s.exists?(s.data().items||{}):{};renderMine()},()=>renderMine())}else renderMine();
+  try{isAdmin=!!(user&&await user.canEdit())}catch(x){isAdmin=false}
+  $('navstaff').hidden=!isAdmin;$('staffdeny').hidden=isAdmin;$('staffbody').hidden=!isAdmin;
+  if(isAdmin){
+    db.collection('bookings').onSnapshot(s=>{allB=[];s.docs.forEach(x=>{const it=x.data().items||{};for(const[bid,b]of Object.entries(it))allB.push({...b,bid,owner:x.id})});renderStaff()},()=>{$('slist').innerHTML='<div class="empty">ما قدرناش نحمّل الحجوزات.</div>'});
+    renderTList();
+  }
+})();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#bform input,#bform textarea,#rform input,#tform input,#tform select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
