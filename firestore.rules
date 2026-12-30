@@ -1,0 +1,43 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isStaff() {
+      return signedIn() && exists(/databases/$(database)/documents/staff/$(request.auth.uid));
+    }
+
+    // دليل التحاليل: أي حد يقرأ، وفريق المعمل بس يعدّل
+    match /tests/{id} {
+      allow read: if true;
+      allow write: if isStaff();
+    }
+
+    // فريق المعمل: كل واحد يقرأ ملفه بس، والإضافة من لوحة Firebase بس
+    match /staff/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list, write: if false;
+    }
+
+    // الحجوزات: المريض يعمل حجز باسمه ويشوف حجوزاته، وفريق المعمل يشوف ويعدّل الكل
+    match /bookings/{id} {
+      allow create: if signedIn()
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.status == 'new'
+        && request.resource.data.keys().hasOnly(['code','name','phone','age','type','address','date','slot','notes','tests','fee','total','status','createdAt','ownerUid'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 120
+        && request.resource.data.phone is string && request.resource.data.phone.size() <= 20
+        && request.resource.data.address is string && request.resource.data.address.size() <= 600
+        && request.resource.data.notes is string && request.resource.data.notes.size() <= 1000
+        && request.resource.data.tests is list && request.resource.data.tests.size() > 0 && request.resource.data.tests.size() <= 40;
+      allow get, list: if isStaff() || (signedIn() && resource.data.ownerUid == request.auth.uid);
+      allow update, delete: if isStaff();
+    }
+
+    // النتايج متشفرة: تتفتح بالكود ورقم الموبايل بس، ومحدش يقدر يعرض القايمة كلها
+    match /results/{id} {
+      allow get: if true;
+      allow list: if false;
+      allow write: if isStaff();
+    }
+  }
+}

@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>بصمة معمل تحاليل</title>
-<meta name="claude:search" content="موقع معمل تحاليل طبية بالعربي، هادي ونظيف بلون أخضر زيتي غامق ومساحات بيضا واسعة. فيه دليل تحاليل بالأسعار وتعليمات الصيام، وحجز سحب عينة في المعمل أو في البيت بكود حجز، وفتح النتيجة بالكود ورقم الموبايل، ولوحة للمعمل لإدارة الحجوزات والنتايج والأسعار. يشبه مواقع معامل التحاليل والعيادات الحديثة.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600;700;800&display=swap" rel="stylesheet">
@@ -552,11 +551,20 @@ footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;
 <section class="view" id="v-staff">
   <div class="phead"><div class="wrap"><h1>لوحة المعمل</h1><p>الحجوزات وإدخال النتايج والأسعار. بتظهر لصاحب الصفحة والمحررين بس.</p></div></div>
   <div class="wrap">
-    <div id="staffdeny" class="empty" style="margin-top:28px" hidden>اللوحة دي لصاحب الصفحة والمحررين بس.</div>
+    <form class="panel" id="staffLogin" style="max-width:480px;margin:32px 0" novalidate hidden>
+      <h2>دخول فريق المعمل</h2>
+      <div class="fields">
+        <div class="full"><label for="lemail">الإيميل</label><input id="lemail" type="email" dir="ltr" autocomplete="username"></div>
+        <div class="full"><label for="lpass">كلمة السر</label><input id="lpass" type="password" dir="ltr" autocomplete="current-password"></div>
+      </div>
+      <p class="err" id="lerr" role="alert"></p>
+      <button class="btn" type="submit" id="lbtn" style="width:100%">دخول</button>
+    </form>
     <div id="staffbody" hidden>
       <div class="tabs" role="tablist">
         <button class="chip" role="tab" id="tabB" aria-pressed="true">الحجوزات</button>
         <button class="chip" role="tab" id="tabT" aria-pressed="false">التحاليل والأسعار</button>
+        <button class="btn ghost s" type="button" id="logout" style="margin-inline-start:auto">خروج</button>
       </div>
       <div id="paneB">
         <div class="stats" id="sstats"></div>
@@ -586,6 +594,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;
           </div>
         </form>
         <div class="panel" id="tlist" style="padding:6px 24px"></div>
+        <button class="btn soft" type="button" id="seed" hidden style="margin-top:16px">ضيف التحاليل الأساسية (٢١ تحليل)</button>
       </div>
       <div style="height:48px"></div>
     </div>
@@ -599,7 +608,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;
     <div><h4>مواعيد العمل</h4><p>يوميًا ٧ الصبح لـ ١٠ بالليل<br>الجمعة من ١ الظهر</p></div>
     <div><h4>العنوان</h4><p>إدفو، أسوان</p></div>
     <div><h4>المدير الطبي</h4><p>د. بسام عبد الباسط</p></div>
-    <div class="fine"><span>بصمة، معمل تحاليل طبية بإدفو</span><span>بإشراف د. بسام عبد الباسط</span></div>
+    <div class="fine"><span>بصمة، معمل تحاليل طبية بإدفو · <a href="#staff">دخول فريق المعمل</a></span><span>بإشراف د. بسام عبد الباسط</span></div>
   </div>
 </footer>
 
@@ -624,6 +633,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;
 
 <div id="toast" role="status" aria-live="polite"></div>
 
+<script src="firebase-config.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -647,7 +657,7 @@ const QUICK=['hba1c','cbc','vitd','tsh'];
 const isFast=p=>/صيام/.test(p||'')&&!/لا يحتاج/.test(p||'');
 
 /* state */
-let tests=[],testsLoaded=false,db=null,user=null,uid=null,isAdmin=false,mine={},allB=[],cat='';
+let tests=[],testsLoaded=false,db=null,api=null,uid=null,isAdmin=false,mine={},allB=[],cat='';
 let basket=[];try{basket=JSON.parse(localStorage.getItem('basma-basket')||'[]')}catch(e){}
 const saveBasket=()=>{try{localStorage.setItem('basma-basket',JSON.stringify(basket))}catch(e){}};
 const byId=id=>tests.find(t=>t.id===id);
@@ -755,20 +765,18 @@ $('bform').addEventListener('submit',async e=>{
   if(name.length<3)return err.textContent='اكتب الاسم بالكامل.';
   if(!phoneOk(phone))return err.textContent='اكتب رقم موبايل مصري صحيح، مثلًا 01012345678.';
   if(type==='home'&&addr.length<8)return err.textContent='اكتب العنوان بالتفصيل عشان نوصلك.';
-  if(!db||!uid)return err.textContent='الحجز محتاج تكون مسجّل دخولك في Claude ومعاك صلاحية استخدام الصفحة.';
+  if(!api||!uid)return err.textContent='الاتصال بقاعدة البيانات لسه ما اكتملش. استنى ثواني وجرّب تاني.';
   const btn=$('bsubmit');btn.disabled=true;btn.textContent='بنحفظ الحجز…';
   const code=newCode(),bid='b'+hex(crypto.getRandomValues(new Uint8Array(8)));
   const fee=type==='home'?HOME_FEE:0;
   const b={code,name,phone:'0'+normPhone(phone),age:$('bage').value?Number($('bage').value):null,type,address:type==='home'?addr:'',date,slot,notes:$('bnotes').value.trim(),
     tests:items.map(t=>({id:t.id,ar:t.ar,en:t.en,cat:t.cat||'',price:Number(t.price||0),prep:t.prep})),fee,total:basketTotal()+fee,status:'new',createdAt:new Date().toISOString()};
-  const ref=db.doc('bookings/'+uid);
   try{
-    try{await ref.update({items:{[bid]:b}})}
-    catch(x){if(x&&x.code==='invalid_argument')await ref.set({items:{[bid]:b}});else throw x}
+    await api.createBooking(bid,{...b,ownerUid:uid});
     showDone(b);basket=[];saveBasket();renderCatalog();
     ['bname','bphone','bage','baddr','bnotes'].forEach(i=>$(i).value='');
   }catch(x){
-    err.textContent=x&&x.code==='quota_exceeded'?'قاعدة البيانات اتملت. كلّم المعمل.':'الحجز ما اتحفظش. ممكن صلاحيتك على الصفحة مشاهدة بس، أو جرّب تاني.';
+    err.textContent='الحجز ما اتحفظش. اتأكد من النت وجرّب تاني.';
   }finally{btn.disabled=false;btn.textContent='أكّد الحجز'}
 });
 function showDone(b){
@@ -801,13 +809,13 @@ async function lookup(code,phone){
   if(normCode(code).length!==10)return err.textContent='الكود ١٠ حروف وأرقام، زي اللي ظهرلك وقت الحجز.';
   if(!phoneOk(phone))return err.textContent='اكتب رقم الموبايل اللي حجزت بيه.';
   if(!crypto.subtle)return err.textContent='المتصفح ده مش بيدعم فتح النتايج المتشفرة.';
-  if(!db)return err.textContent='فتح النتيجة محتاج تكون مسجّل دخولك في Claude.';
+  if(!api)return err.textContent='الاتصال بقاعدة البيانات لسه ما اكتملش. استنى ثواني وجرّب تاني.';
   const btn=$('rbtn');btn.disabled=true;
   try{
     const {key,id}=await derive(code,phone);
-    const s=await db.doc('results/'+id).get();
-    if(!s.exists){err.textContent='مفيش نتيجة جاهزة بالكود والرقم دول لسه. اتأكد منهم، أو استنى رسالة المعمل.';return}
-    const r=await unseal(s.data(),key);const c=normCode(code);
+    const data=await api.getResult(id);
+    if(!data){err.textContent='مفيش نتيجة جاهزة بالكود والرقم دول لسه. اتأكد منهم، أو استنى رسالة المعمل.';return}
+    const r=await unseal(data,key);const c=normCode(code);
     $('report').innerHTML=reportHtml(r,c.slice(0,5)+'-'+c.slice(5));
   }catch(x){err.textContent='ما قدرناش نفتح النتيجة. جرّب تاني.'}
   finally{btn.disabled=false}
@@ -833,9 +841,9 @@ function bookingCard(b,staff){
 }
 function renderMine(){
   const el=$('mylist');
-  if(!db||!uid){el.innerHTML='<div class="empty">حجوزاتك بتظهر هنا لما تكون مسجّل دخولك في Claude.</div>';return}
+  if(!api||!uid){el.innerHTML='<div class="empty">جاري التحميل…</div>';return}
   const list=Object.entries(mine||{}).map(([bid,b])=>({...b,bid})).sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
-  el.innerHTML=list.length?list.map(b=>bookingCard(b,false)).join(''):'<div class="empty">لسه ما عملتش حجوزات. <a href="#tests">اختار تحاليلك</a></div>';
+  el.innerHTML=list.length?list.map(b=>bookingCard(b,false)).join(''):'<div class="empty">مفيش حجوزات من الجهاز ده. الحجوزات بتظهر هنا على نفس الجهاز والمتصفح اللي حجزت منه. <a href="#tests">اختار تحاليلك</a></div>';
 }
 $('mylist').addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b)navigator.clipboard.writeText(b.dataset.copy).then(()=>toast('اتنسخ الكود')).catch(()=>toast('انسخه يدوي'))});
 
@@ -853,7 +861,7 @@ function renderStaff(){
 ['sq','sst','sdate'].forEach(i=>$(i).addEventListener('input',renderStaff));
 $('slist').addEventListener('change',async e=>{
   const s=e.target.closest('[data-status]');if(!s)return;const card=s.closest('.bk');
-  try{await db.doc('bookings/'+card.dataset.owner).update({items:{[card.dataset.bid]:{status:s.value}}});toast('اتحدثت الحالة')}
+  try{await api.setStatus(card.dataset.bid,s.value);toast('اتحدثت الحالة')}
   catch(x){toast('الحالة ما اتحدثتش، جرّب تاني')}
 });
 $('slist').addEventListener('click',e=>{const b=e.target.closest('[data-result]');if(!b)return;const card=b.closest('.bk');openSheet(allB.find(x=>x.bid===card.dataset.bid&&x.owner===card.dataset.owner))});
@@ -874,8 +882,8 @@ async function openSheet(b){
   $('shWho').textContent=b.name+' · '+b.code+' · '+fmtDate(b.date);
   sheetTests=(b.tests||[]).map(t=>({id:t.id,ar:t.ar,en:t.en,rows:(TPL[t.id]||[[t.en,'']]).map(([p,u])=>({p,v:'',u,r:''}))}));
   drawSheet();$('sheet').hidden=false;$('shClose').focus();
-  try{const {key,id}=await derive(b.code,b.phone);const s=await db.doc('results/'+id).get();
-    if(s.exists&&sheetB===b){const r=await unseal(s.data(),key);sheetTests=r.tests.map(t=>({...t,rows:t.rows.map(x=>({...x}))}));$('shNotes').value=r.notes||'';drawSheet();toast('دي النتيجة المحفوظة، تقدر تعدلها')}}catch(x){}
+  try{const {key,id}=await derive(b.code,b.phone);const data=await api.getResult(id);
+    if(data&&sheetB===b){const r=await unseal(data,key);sheetTests=r.tests.map(t=>({...t,rows:t.rows.map(x=>({...x}))}));$('shNotes').value=r.notes||'';drawSheet();toast('دي النتيجة المحفوظة، تقدر تعدلها')}}catch(x){}
 }
 $('shClose').onclick=closeSheet;
 $('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))closeSheet();
@@ -888,8 +896,8 @@ $('shSave').onclick=async()=>{
   const btn=$('shSave');btn.disabled=true;btn.textContent='بنشفّر ونحفظ…';
   try{
     const {key,id}=await derive(b.code,b.phone);
-    await db.doc('results/'+id).set(await seal({name:b.name,date:b.date,tests:sheetTests,notes:$('shNotes').value.trim(),issued:new Date().toISOString()},key));
-    await db.doc('bookings/'+b.owner).update({items:{[b.bid]:{status:'ready'}}});
+    await api.setResult(id,await seal({name:b.name,date:b.date,tests:sheetTests,notes:$('shNotes').value.trim(),issued:new Date().toISOString()},key));
+    await api.setStatus(b.bid,'ready');
     toast('النتيجة اتحفظت والحجز بقى جاهز');closeSheet();
   }catch(x){$('shErr').textContent='ما اتحفظتش. جرّب تاني.'}
   finally{btn.disabled=false;btn.textContent='احفظ النتيجة وخليها جاهزة'}
@@ -905,7 +913,7 @@ $('tlist').addEventListener('click',async e=>{
   const ed=e.target.closest('[data-edit]');if(ed){fillT(byId(ed.dataset.edit));$('tform').scrollIntoView({behavior:'smooth'});return}
   const del=e.target.closest('[data-del]');if(!del)return;
   if(del.dataset.armed!=='1'){del.dataset.armed='1';del.textContent='اضغط تاني للتأكيد';setTimeout(()=>{if(del.isConnected){del.dataset.armed='';del.textContent='حذف'}},4000);return}
-  try{await db.doc('tests/'+del.dataset.del).delete();toast('اتحذف التحليل')}catch(x){toast('ما اتحذفش، جرّب تاني')}
+  try{await api.deleteTest(del.dataset.del);toast('اتحذف التحليل')}catch(x){toast('ما اتحذفش، جرّب تاني')}
 });
 $('tcancel').onclick=()=>fillT(null);
 $('tform').addEventListener('submit',async e=>{
@@ -915,32 +923,69 @@ $('tform').addEventListener('submit',async e=>{
   if($('tprice').value===''||!(t.price>=0))return err.textContent='اكتب السعر.';
   const id=editing||(t.en.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'t')+'-'+hex(crypto.getRandomValues(new Uint8Array(2)));
   const old=editing?byId(editing):null;t.order=old?.order??(tests.reduce((m,x)=>Math.max(m,x.order||0),0)+1);
-  try{await db.doc('tests/'+id).set(t);toast('اتحفظ التحليل');fillT(null)}catch(x){err.textContent='ما اتحفظش. جرّب تاني.'}
+  try{await api.setTest(id,t);toast('اتحفظ التحليل');fillT(null)}catch(x){err.textContent='ما اتحفظش. جرّب تاني.'}
 });
 
 /* boot */
 route();visitChanged();
-const loadTimer=setTimeout(()=>{if(!testsLoaded){$('catalog').innerHTML=$('popular').innerHTML='<div class="empty">التحاليل مش بتحمّل دلوقتي. لو مش مسجّل دخولك في Claude، سجّل وارجع.</div>'}},10000);
+const loadTimer=setTimeout(()=>{if(!testsLoaded){$('catalog').innerHTML=$('popular').innerHTML='<div class="empty">التحاليل مش بتحمّل دلوقتي. اتأكد من النت وجرّب تاني.</div>'}},12000);
+const DEFAULT_TESTS=[["cbc","صورة دم كاملة","Complete Blood Count (CBC)","دم","edta","لا يحتاج صيام","نفس اليوم",150],["fbs","سكر صائم","Fasting Blood Glucose","سكر","fluoride","صيام ٨ ساعات على الأقل، مسموح بالمية بس","نفس اليوم",50],["ppbs","سكر فاطر (بعد ساعتين)","2-hour Postprandial Glucose","سكر","fluoride","العينة بعد ساعتين بالظبط من بداية الأكل","نفس اليوم",50],["hba1c","السكر التراكمي","HbA1c","سكر","edta","لا يحتاج صيام","نفس اليوم",250],["lipid","دهون الدم الكاملة","Lipid Profile","قلب","sst","يفضل صيام ٩ إلى ١٢ ساعة، إلا لو الطبيب طلبه بدون صيام","نفس اليوم",300],["liver","وظائف كبد","Liver Function Tests","كبد","sst","لا يحتاج صيام عادةً","نفس اليوم",250],["kidney","وظائف كلى","Kidney Function (Creatinine, Urea)","كلى","sst","لا يحتاج صيام عادةً","نفس اليوم",200],["tsh","هرمون الغدة الدرقية","TSH","هرمونات","sst","لا يحتاج صيام","خلال ٢٤ ساعة",250],["vitd","فيتامين د","Vitamin D (25-OH)","فيتامينات","sst","لا يحتاج صيام","خلال ٤٨ ساعة",700],["b12","فيتامين ب١٢","Vitamin B12","فيتامينات","sst","صيام ٨ ساعات","خلال ٢٤ ساعة",450],["ferritin","مخزون الحديد","Ferritin","دم","sst","لا يحتاج صيام","خلال ٢٤ ساعة",300],["iron","حديد بالدم","Serum Iron","دم","sst","عينة الصبح، ويفضل صيام","نفس اليوم",150],["pt","سيولة الدم","PT / INR","دم","citrate","لا يحتاج صيام. بلّغنا لو بتاخد دوا للسيولة","نفس اليوم",150],["crp","البروتين التفاعلي","C-Reactive Protein (CRP)","مناعة","sst","لا يحتاج صيام","نفس اليوم",150],["hcv","فيروس سي","HCV Antibody","فيروسات","sst","لا يحتاج صيام","خلال ٢٤ ساعة",200],["hbsag","فيروس بي","Hepatitis B Surface Antigen (HBsAg)","فيروسات","sst","لا يحتاج صيام","خلال ٢٤ ساعة",180],["hcg","اختبار حمل بالدم","Beta hCG (blood)","هرمونات","sst","لا يحتاج صيام","نفس اليوم",200],["psa","دلالة البروستاتا","PSA (Total)","هرمونات","sst","تجنّب القذف والمجهود العنيف زي ركوب العجلة أو الجري لمدة ٤٨ ساعة قبلها","خلال ٢٤ ساعة",350],["testo","هرمون الذكورة","Testosterone (Total)","هرمونات","sst","عينة الصبح بدري، قبل الساعة ١٠","خلال ٢٤ ساعة",400],["urine","تحليل بول كامل","Urine Analysis","بول وبراز","urine","أول بول الصبح، والعينة من منتصف التبول في كوب معقم","نفس اليوم",60],["stool","تحليل براز","Stool Analysis","بول وبراز","stool","عينة طازجة في كوب نظيف، وتوصل المعمل في أسرع وقت","نفس اليوم",60]];
+let unMine=null,unAll=null;
+function staffUI(){
+  $('navstaff').hidden=!isAdmin;$('staffLogin').hidden=isAdmin;$('staffbody').hidden=!isAdmin;
+  $('seed').hidden=!(isAdmin&&testsLoaded&&!tests.length);
+}
 (async()=>{
-  const [d,u]=await Promise.all([window.claude?.use?.('db')??null,window.claude?.use?.('user')??null]);
-  db=d;user=u;
-  if(!db){clearTimeout(loadTimer);$('catalog').innerHTML=$('popular').innerHTML='<div class="empty">الدليل محتاج تكون مسجّل دخولك في Claude.</div>';renderMine();return}
-  db.collection('tests').onSnapshot(s=>{
+  const cfg=window.BASMA_FIREBASE;
+  if(!cfg||!cfg.apiKey){clearTimeout(loadTimer);$('catalog').innerHTML=$('popular').innerHTML='<div class="empty">قاعدة البيانات لسه ما اتوصلتش. اكتب إعدادات Firebase في ملف firebase-config.js.</div>';renderMine();staffUI();return}
+  const FB='https://www.gstatic.com/firebasejs/13.5.1/';
+  let A,S,app;
+  try{[app,A,S]=await Promise.all([import(FB+'firebase-app.js'),import(FB+'firebase-auth.js'),import(FB+'firebase-firestore.js')])}
+  catch(x){clearTimeout(loadTimer);$('catalog').innerHTML=$('popular').innerHTML='<div class="empty">ما قدرناش نحمّل Firebase. اتأكد من النت.</div>';return}
+  const fapp=app.initializeApp(cfg),auth=A.getAuth(fapp),fs=S.getFirestore(fapp);
+  db=fs;
+  api={
+    createBooking:(bid,b)=>S.setDoc(S.doc(fs,'bookings',bid),b),
+    setStatus:(bid,status)=>S.updateDoc(S.doc(fs,'bookings',bid),{status}),
+    getResult:async id=>{const d=await S.getDoc(S.doc(fs,'results',id));return d.exists()?d.data():null},
+    setResult:(id,data)=>S.setDoc(S.doc(fs,'results',id),data),
+    setTest:(id,t)=>S.setDoc(S.doc(fs,'tests',id),t),
+    deleteTest:id=>S.deleteDoc(S.doc(fs,'tests',id))
+  };
+  S.onSnapshot(S.collection(fs,'tests'),s=>{
     tests=s.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>(a.order||999)-(b.order||999));
-    if(!s.metadata.fromCache||tests.length){testsLoaded=true;clearTimeout(loadTimer)}
-    renderCatalog();renderBook();if(isAdmin)renderTList();
-  },()=>{clearTimeout(loadTimer);$('catalog').innerHTML='<div class="empty">حصلت مشكلة في تحميل التحاليل.</div>'});
-  try{uid=user?await user.id():null}catch(x){uid=null}
-  if(uid){db.doc('bookings/'+uid).onSnapshot(s=>{mine=s.exists?(s.data().items||{}):{};renderMine()},()=>renderMine())}else renderMine();
-  try{isAdmin=!!(user&&await user.canEdit())}catch(x){isAdmin=false}
-  $('navstaff').hidden=!isAdmin;$('staffdeny').hidden=isAdmin;$('staffbody').hidden=!isAdmin;
-  if(isAdmin){
-    db.collection('bookings').onSnapshot(s=>{allB=[];s.docs.forEach(x=>{const it=x.data().items||{};for(const[bid,b]of Object.entries(it))allB.push({...b,bid,owner:x.id})});renderStaff()},()=>{$('slist').innerHTML='<div class="empty">ما قدرناش نحمّل الحجوزات.</div>'});
-    renderTList();
-  }
+    testsLoaded=true;clearTimeout(loadTimer);
+    renderCatalog();renderBook();if(isAdmin)renderTList();staffUI();
+    if(!tests.length){$('catalog').innerHTML=$('popular').innerHTML='<div class="empty">لسه مفيش تحاليل في الدليل.</div>'}
+  },()=>{clearTimeout(loadTimer);$('catalog').innerHTML=$('popular').innerHTML='<div class="empty">حصلت مشكلة في تحميل التحاليل.</div>'});
+  A.onAuthStateChanged(auth,async u=>{
+    unMine&&unMine();unAll&&unAll();unMine=unAll=null;
+    if(!u){uid=null;isAdmin=false;staffUI();try{await A.signInAnonymously(auth)}catch(x){renderMine()}return}
+    uid=u.uid;
+    unMine=S.onSnapshot(S.query(S.collection(fs,'bookings'),S.where('ownerUid','==',uid)),s=>{mine={};s.docs.forEach(d=>mine[d.id]=d.data());renderMine()},()=>renderMine());
+    isAdmin=false;
+    if(!u.isAnonymous){try{isAdmin=(await S.getDoc(S.doc(fs,'staff',uid))).exists()}catch(x){isAdmin=false}
+      if(!isAdmin){$('lerr').textContent='الحساب ده مش متسجل كفريق المعمل.'}}
+    staffUI();
+    if(isAdmin){
+      unAll=S.onSnapshot(S.collection(fs,'bookings'),s=>{allB=s.docs.map(d=>({...d.data(),bid:d.id,owner:''}));renderStaff()},()=>{$('slist').innerHTML='<div class="empty">ما قدرناش نحمّل الحجوزات.</div>'});
+      renderTList();
+    }
+  });
+  $('staffLogin').addEventListener('submit',async e=>{
+    e.preventDefault();$('lerr').textContent='';const b=$('lbtn');b.disabled=true;
+    try{await A.signInWithEmailAndPassword(auth,$('lemail').value.trim(),$('lpass').value);$('lpass').value=''}
+    catch(x){$('lerr').textContent='الإيميل أو كلمة السر مش صح.'}
+    finally{b.disabled=false}
+  });
+  $('logout').onclick=()=>A.signOut(auth);
+  $('seed').onclick=async()=>{
+    const b=$('seed');b.disabled=true;
+    try{for(const[i,r]of DEFAULT_TESTS.entries())await api.setTest(r[0],{order:i+1,ar:r[1],en:r[2],cat:r[3],tube:r[4],prep:r[5],tat:r[6],price:r[7]});toast('اتضافت التحاليل')}
+    catch(x){toast('ما اتضافتش، جرّب تاني')}finally{b.disabled=false}
+  };
 })();
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#bform input,#bform textarea,#rform input,#tform input,#tform select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
