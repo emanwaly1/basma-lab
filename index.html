@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>بصمة معمل تحاليل</title>
+<meta name="theme-color" content="#0b5a52">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600;700;800&display=swap" rel="stylesheet">
@@ -74,7 +78,7 @@ nav a{flex:none;text-decoration:none;padding:8px 14px;border-radius:10px;font-we
 nav a:hover{background:var(--soft);color:var(--ink)}
 nav a[aria-current=page]{color:var(--brand);background:var(--brand-tint);font-weight:600}
 .count{background:var(--brand);color:var(--brand-ink);border-radius:999px;min-width:22px;height:22px;display:inline-grid;place-items:center;font-size:12.5px;padding:0 6px;line-height:1}
-.navcta{margin-inline-start:8px}
+.navcta,#installApp{margin-inline-start:8px}
 @media(max-width:900px){.navcta{display:none}}
 @media(max-width:820px){.bar{flex-wrap:wrap;padding-block:12px;gap:10px;min-height:0}nav{width:100%;margin:0;padding-bottom:2px}}
 .view{display:none}.view.on{display:block}
@@ -357,6 +361,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;
       <a href="#mine">حجوزاتي</a>
       <a href="#staff" id="navstaff" hidden>لوحة المعمل</a>
     </nav>
+    <button class="btn s soft" type="button" id="installApp" hidden>ثبّت التطبيق</button>
     <a class="btn s navcta" href="#book">احجز تحليل</a>
   </div>
 </header>
@@ -988,6 +993,13 @@ function staffUI(){
   };
 })();
 }
+</script>
+<script>
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+(()=>{let ev=null;const b=document.getElementById('installApp');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.hidden=false});
+b.onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice.catch(()=>{});ev=null;b.hidden=true};
+addEventListener('appinstalled',()=>{b.hidden=true})})();
 </script>
 </body>
 </html>
