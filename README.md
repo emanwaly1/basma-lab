@@ -19,6 +19,13 @@
 GitHub Pages المجاني محتاج المستودع يبقى public: من Settings > General > Danger Zone > Change visibility، وبعدين Settings > Pages واختاري فرع main.
 ملف `firebase-config.js` عادي يبقى ظاهر، الحماية في قواعد Firestore.
 
+## تطبيق الأندرويد
+
+- **من كروم مباشرة:** الموقع بقى تطبيق قابل للتثبيت (PWA). افتحيه في كروم على الموبايل، واضغطي "ثبّت التطبيق" فوق، أو من قايمة كروم اختاري "تثبيت التطبيق". بيتفتح ملو الشاشة وبيتحدّث لوحده.
+- **ملف APK:** فولدر `android/` فيه تطبيق (Trusted Web Activity) بيفتح الموقع. مع كل تعديل في `android/` على main، GitHub Actions بيبني `basma.apk` وينشره في Release اسمه `app-latest`.
+- رابط التحميل الدايم: https://github.com/emanwaly1/basma-lab/releases/latest/download/basma.apk
+- **مفتاح التوقيع:** لو مفيش مفتاح محفوظ في GitHub Secrets (`BASMA_KEYSTORE_B64` و`BASMA_KEY_PASS`)، كل نسخة بتتوقّع بمفتاح جديد، فالتحديث محتاج تشيلي النسخة القديمة الأول، وبيظهر شريط عنوان صغير فوق. بعد ما تحفظي مفتاح ثابت هناك، ضيفي بصمته في `.well-known/assetlinks.json` على `emanwaly1.github.io` عشان الشريط يختفي.
+
 ## الحماية
 
 - المريض بيدخل تلقائي بحساب مجهول على جهازه، وبيشوف حجوزاته بس من نفس الجهاز والمتصفح.
