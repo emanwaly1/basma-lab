@@ -4,17 +4,15 @@
 
 قاعدة البيانات على Firebase (Firestore)، والنتايج بتتحفظ متشفرة (AES-GCM) بمفتاح من كود الحجز ورقم الموبايل.
 
-## تشغيل Firebase (مرة واحدة)
+## Firebase (اتعمل خلاص)
 
-1. ادخلي https://console.firebase.google.com واعملي مشروع جديد (مثلًا basma-lab). Google Analytics مش لازم.
-2. **Firestore:** من Build > Firestore Database اضغطي Create database، واختاري مكان قريب (مثلًا europe-west)، وابدئي بـ production mode.
-3. **قواعد الحماية:** في Firestore افتحي تبويب Rules، وامسحي اللي فيه، والزقي محتوى ملف `firestore.rules` اللي هنا، واضغطي Publish.
-4. **الدخول:** من Build > Authentication > Get started، فعّلي **Anonymous** (للمرضى) و**Email/Password** (لفريق المعمل).
-5. **حساب فريق المعمل:** في Authentication > Users اضغطي Add user واكتبي إيميل وكلمة سر. انسخي الـ User UID بتاعه.
-6. **تسجيله كفريق معمل:** في Firestore اعملي collection اسمها `staff`، وجواها document الـ ID بتاعه هو الـ User UID اللي نسختيه (ممكن تحطي فيه field زي name = د. بسام).
-7. **إعدادات الموقع:** من Project settings > Your apps اضغطي على علامة الويب `</>`، سجّلي تطبيق، وانسخي `firebaseConfig` وحطي القيم في ملف `firebase-config.js`.
-8. **الدومين:** في Authentication > Settings > Authorized domains ضيفي `emanwaly1.github.io` (أو دومين الموقع).
-9. افتحي الموقع، ادخلي من "دخول فريق المعمل" في آخر الصفحة، وفي تبويب التحاليل اضغطي "ضيف التحاليل الأساسية".
+المشروع `basma-lab` على خطة Spark المجانية، وقاعدة البيانات في europe-west1.
+
+- **قواعد الحماية:** محتوى ملف `firestore.rules` منشور في Firestore > Rules. لو غيّرتي الملف، الزقيه هناك واضغطي Publish.
+- **الدخول:** Anonymous للمرضى، وGoogle لفريق المعمل.
+- **فريق المعمل:** في Firestore > `staff`، كل عضو له document الـ ID بتاعه هو إيميل جوجل بتاعه بحروف صغيرة (مثلًا `emanwaly1@gmail.com`). عشان تضيفي حد: Add document، والـ ID إيميله، وأي field زي role = staff.
+- **الدومين:** `emanwaly1.github.io` مضاف في Authentication > Settings > Authorized domains. لو الموقع اتنقل لدومين تاني، ضيفيه هناك.
+- **أول مرة:** افتحي الموقع، ادخلي من "دخول فريق المعمل" بحساب جوجل، وفي تبويب التحاليل اضغطي "ضيف التحاليل الأساسية".
 
 ## النشر على GitHub Pages
 

@@ -2,8 +2,10 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
+    // فريق المعمل: حساب جوجل إيميله متأكد ومتسجل في staff باسم الإيميل
     function isStaff() {
-      return signedIn() && exists(/databases/$(database)/documents/staff/$(request.auth.uid));
+      return signedIn() && request.auth.token.email_verified == true
+        && exists(/databases/$(database)/documents/staff/$(request.auth.token.email));
     }
 
     // دليل التحاليل: أي حد يقرأ، وفريق المعمل بس يعدّل
@@ -13,8 +15,8 @@ service cloud.firestore {
     }
 
     // فريق المعمل: كل واحد يقرأ ملفه بس، والإضافة من لوحة Firebase بس
-    match /staff/{uid} {
-      allow get: if signedIn() && request.auth.uid == uid;
+    match /staff/{email} {
+      allow get: if signedIn() && request.auth.token.email == email;
       allow list, write: if false;
     }
 

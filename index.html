@@ -549,16 +549,13 @@ footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;
 
 <!-- STAFF -->
 <section class="view" id="v-staff">
-  <div class="phead"><div class="wrap"><h1>لوحة المعمل</h1><p>الحجوزات وإدخال النتايج والأسعار. بتظهر لصاحب الصفحة والمحررين بس.</p></div></div>
+  <div class="phead"><div class="wrap"><h1>لوحة المعمل</h1><p>الحجوزات وإدخال النتايج والأسعار. لفريق المعمل بس.</p></div></div>
   <div class="wrap">
     <form class="panel" id="staffLogin" style="max-width:480px;margin:32px 0" novalidate hidden>
       <h2>دخول فريق المعمل</h2>
-      <div class="fields">
-        <div class="full"><label for="lemail">الإيميل</label><input id="lemail" type="email" dir="ltr" autocomplete="username"></div>
-        <div class="full"><label for="lpass">كلمة السر</label><input id="lpass" type="password" dir="ltr" autocomplete="current-password"></div>
-      </div>
+      <p class="mut" style="margin:0 0 16px">ادخل بحساب جوجل المسجّل عندنا كفريق المعمل.</p>
       <p class="err" id="lerr" role="alert"></p>
-      <button class="btn" type="submit" id="lbtn" style="width:100%">دخول</button>
+      <button class="btn" type="submit" id="lbtn" style="width:100%">الدخول بحساب جوجل</button>
     </form>
     <div id="staffbody" hidden>
       <div class="tabs" role="tablist">
@@ -964,7 +961,7 @@ function staffUI(){
     uid=u.uid;
     unMine=S.onSnapshot(S.query(S.collection(fs,'bookings'),S.where('ownerUid','==',uid)),s=>{mine={};s.docs.forEach(d=>mine[d.id]=d.data());renderMine()},()=>renderMine());
     isAdmin=false;
-    if(!u.isAnonymous){try{isAdmin=(await S.getDoc(S.doc(fs,'staff',uid))).exists()}catch(x){isAdmin=false}
+    if(!u.isAnonymous&&u.email){try{isAdmin=(await S.getDoc(S.doc(fs,'staff',u.email.toLowerCase()))).exists()}catch(x){isAdmin=false}
       if(!isAdmin){$('lerr').textContent='الحساب ده مش متسجل كفريق المعمل.'}}
     staffUI();
     if(isAdmin){
@@ -974,8 +971,12 @@ function staffUI(){
   });
   $('staffLogin').addEventListener('submit',async e=>{
     e.preventDefault();$('lerr').textContent='';const b=$('lbtn');b.disabled=true;
-    try{await A.signInWithEmailAndPassword(auth,$('lemail').value.trim(),$('lpass').value);$('lpass').value=''}
-    catch(x){$('lerr').textContent='الإيميل أو كلمة السر مش صح.'}
+    const gp=new A.GoogleAuthProvider();gp.setCustomParameters({prompt:'select_account'});
+    try{await A.signInWithPopup(auth,gp)}
+    catch(x){
+      if(x&&x.code==='auth/popup-blocked'){try{await A.signInWithRedirect(auth,gp)}catch(y){$('lerr').textContent='المتصفح منع نافذة جوجل. اسمح بالنوافذ المنبثقة وجرّب تاني.'}}
+      else if(!(x&&x.code==='auth/popup-closed-by-user'||x&&x.code==='auth/cancelled-popup-request')){$('lerr').textContent='ما قدرناش ندخل بحساب جوجل. جرّب تاني.'}
+    }
     finally{b.disabled=false}
   });
   $('logout').onclick=()=>A.signOut(auth);
